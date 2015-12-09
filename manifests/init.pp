@@ -1,7 +1,7 @@
 
 # Este es el módulo desktop, paquetes que quiera instalar, etc.
 
-class base (
+class desktop (
 
   $roguelike = undef,
   $games     = undef,
