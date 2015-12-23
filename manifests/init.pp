@@ -21,7 +21,7 @@ class desktop (
   }
 
   # Tools
-  packages { $tools :
+  package { $tools :
     ensure => installed,
   }
   
