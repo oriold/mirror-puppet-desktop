@@ -3,16 +3,27 @@
 
 class desktop (
 
-  $roguelike = undef,
+  $browsers  = undef,
   $games     = undef,
+  $roguelike = undef,
+  $tools     = undef,
 
   ) {
 
   # Games
-
   package { [ $games, $roguelike ] :
     ensure => installed,
   }
 
+  # Browsers
+  package { $browsers :
+    ensure => installed,
+  }
+
+  # Tools
+  packages { $tools :
+    ensure => installed,
+  }
+  
 }
   
