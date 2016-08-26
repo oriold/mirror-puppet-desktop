@@ -1,5 +1,4 @@
-
-# Este es el módulo desktop, paquetes que quiera instalar, etc.
+# Desktop module
 
 class desktop (
 
