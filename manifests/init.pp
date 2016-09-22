@@ -29,6 +29,6 @@ class desktop (
   package { $pkg_desktop :
     ensure => installed,
   }
-  
+
 }
-  
+
