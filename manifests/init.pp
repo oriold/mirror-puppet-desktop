@@ -2,6 +2,7 @@
 
 class desktop (
 
+  $local_user    = undef,
   $pkg_browsers  = undef,
   $pkg_desktop   = undef,
   $pkg_games     = undef,
@@ -30,5 +31,14 @@ class desktop (
     ensure => installed,
   }
 
+  # Files permissions and so on
+  cron { 'fix_permissions' :
+    ensure  => present,
+    command => "${HOME}/bin/fix-permissions.sh",
+    user    => "${local_user}",
+    minute  => 0,
+    hour    => 7,
+  }
+  
 }
 
