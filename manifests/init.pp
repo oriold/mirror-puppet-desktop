@@ -34,7 +34,7 @@ class desktop (
   # Files permissions and so on
   cron { 'fix_permissions' :
     ensure  => present,
-    command => "${HOME}/bin/fix-permissions.sh",
+    command => "~/bin/fix-permissions.sh",
     user    => "${local_user}",
     minute  => 0,
     hour    => 7,
