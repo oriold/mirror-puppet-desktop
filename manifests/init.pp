@@ -32,7 +32,8 @@ class desktop (
     ensure => installed,
   }
 
-  # Security { $pkg_security :
+  # Security
+  package { $pkg_security :
     ensure => installed,
   }
 
