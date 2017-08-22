@@ -7,6 +7,7 @@ class desktop (
   $pkg_desktop   = undef,
   $pkg_games     = undef,
   $pkg_roguelike = undef,
+  $pkg_security  = undef,
   $pkg_tools     = undef,
 
   ) {
@@ -28,6 +29,10 @@ class desktop (
 
   # Desktop
   package { $pkg_desktop :
+    ensure => installed,
+  }
+
+  # Security { $pkg_security :
     ensure => installed,
   }
 
