@@ -52,6 +52,7 @@ class desktop (
     group  => wheel,
     mode   => '0644',
     source => 'puppet:///modules/desktop/monitrc',
+    notify => Service['monit'],
   }
 
   file { '/etc/monit.d' :
@@ -59,6 +60,18 @@ class desktop (
     owner  => root,
     group  => wheel,
     mode   => '0750',
+  }
+  -> file { '/etc/monit.d/privoxy' :
+    owner  => root,
+    group  => wheel,
+    mode   => '0644',
+    source => 'puppet:///modules/desktop/monit.privoxy',
+    notify => Service['monit'],
+  }
+
+  service { 'monit' :
+    enable => true,
+    ensure => running,
   }
   
 }
