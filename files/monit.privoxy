@@ -1,0 +1,6 @@
+check host odemaria with address 127.0.0.1
+  start program = "/usr/sbin/rcctl start privoxy"
+  stop program = "/usr/sbin/rcctl stop privoxy"
+  if failed port 8118
+    then restart
+  if 3 restarts within 5 cycles then timeout

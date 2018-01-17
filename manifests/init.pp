@@ -45,6 +45,21 @@ class desktop (
     minute  => 0,
     hour    => 7,
   }
+
+  # Fix privoxy
+  file { '/etc/monitrc' :
+    owner  => root,
+    group  => wheel,
+    mode   => '0644',
+    source => 'puppet:///modules/desktop/monitrc',
+  }
+
+  file { '/etc/monit.d' :
+    ensure => directory,
+    owner  => root,
+    group  => wheel,
+    mode   => '0750',
+  }
   
 }
 
