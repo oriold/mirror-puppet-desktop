@@ -9,6 +9,7 @@ class desktop (
   $pkg_roguelike = undef,
   $pkg_security  = undef,
   $pkg_tools     = undef,
+  $vm_network_c  = '192.168.20.',
 
   ) {
 
@@ -72,6 +73,21 @@ class desktop (
   service { 'monit' :
     enable => true,
     ensure => running,
+  }
+
+  # Virtual machines
+  file { '/etc/hostname.vether0' :
+    owner   => root,
+    group   => wheel,
+    mode    => '0640',
+    content => template('desktop/vm.hostname.vether0.erb'),
+  }
+
+  file { '/etc/dhcpd.conf' :
+    owner   => root,
+    group   => wheel,
+    mode    => '0640',
+    content => template('desktop/vm.dhcpd.conf.erb'),
   }
   
 }
