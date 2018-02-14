@@ -47,6 +47,14 @@ class desktop (
     hour    => 7,
   }
 
+  # Desktop configuration
+  file { "/home/${local_user}/.config/user-dirs.dirs" :
+    owner  => $local_user,
+    group  => $local_user,
+    mode   => '0640',
+    source => 'puppet:///modules/desktop/user-dirs.dirs',
+  }
+  
   # Fix privoxy
   file { '/etc/monitrc' :
     owner  => root,
