@@ -59,7 +59,7 @@ class desktop (
   file { '/etc/monitrc' :
     owner  => root,
     group  => wheel,
-    mode   => '0644',
+    mode   => '0600',
     source => 'puppet:///modules/desktop/monitrc',
     notify => Service['monit'],
   }
@@ -73,7 +73,7 @@ class desktop (
   -> file { '/etc/monit.d/privoxy' :
     owner  => root,
     group  => wheel,
-    mode   => '0644',
+    mode   => '0600',
     source => 'puppet:///modules/desktop/monit.privoxy',
     notify => Service['monit'],
   }
