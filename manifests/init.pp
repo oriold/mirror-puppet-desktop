@@ -2,14 +2,16 @@
 
 class desktop (
 
-  $local_user    = undef,
-  $pkg_browsers  = undef,
-  $pkg_desktop   = undef,
-  $pkg_games     = undef,
-  $pkg_roguelike = undef,
-  $pkg_security  = undef,
-  $pkg_tools     = undef,
-  $vm_network_c  = '192.168.20.',
+  $local_user            = undef,
+  $pkg_browsers          = undef,
+  $pkg_desktop           = undef,
+  $pkg_games             = undef,
+  $pkg_roguelike         = undef,
+  $pkg_security          = undef,
+  $pkg_tools             = undef,
+  $screensaver_directory = '/Repos/imagen/fondos',
+  $screensaver_text      = '/usr/games/fortune -o',
+  $vm_network_c          = '192.168.20.',
 
   ) {
 
@@ -42,7 +44,7 @@ class desktop (
   cron { 'fix_permissions' :
     ensure  => present,
     command => "/home/${local_user}/bin/fix_permissions.sh",
-    user    => "${local_user}",
+    user    => $local_user,
     minute  => 0,
     hour    => 7,
   }
@@ -54,7 +56,7 @@ class desktop (
     mode   => '0640',
     source => 'puppet:///modules/desktop/user-dirs.dirs',
   }
-  
+
   # Fix privoxy
   file { '/etc/monitrc' :
     owner  => root,
@@ -79,8 +81,8 @@ class desktop (
   }
 
   service { 'monit' :
-    enable => true,
     ensure => running,
+    enable => true,
   }
 
   # Virtual machines
@@ -97,6 +99,14 @@ class desktop (
     mode    => '0640',
     content => template('desktop/vm.dhcpd.conf.erb'),
   }
-  
+
+  # Screensaver
+  file { "/home/${local_user}/.xscreensaver" :
+    owner   => $local_user,
+    group   => $local_user,
+    mode    => '0640',
+    content => template('desktop/xscreensaver.erb'),
+  }
+
 }
 
