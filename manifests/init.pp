@@ -16,10 +16,10 @@ class desktop (
 ) {
 
   # Services
-  service { 'wsmoused' :
-    ensure => running,
-    enable => true,
-  }
+  #service { 'wsmoused' :
+  #  ensure => running,
+  #  enable => true,
+  #}
     
   # Games
   package { [ $pkg_games, $pkg_roguelike ] :
