@@ -13,8 +13,14 @@ class desktop (
   $screensaver_text      = '/usr/games/fortune -o',
   $vm_network_c          = '192.168.20.',
 
-  ) {
+) {
 
+  # Services
+  service { 'wsmoused' :
+    ensure => running,
+    enable => true,
+  }
+    
   # Games
   package { [ $pkg_games, $pkg_roguelike ] :
     ensure => installed,
