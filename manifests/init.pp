@@ -52,9 +52,17 @@ class desktop (
     command => "/home/${local_user}/bin/fix_permissions.sh",
     user    => $local_user,
     minute  => 0,
-    hour    => 7,
+    hour    => [ 10, 17 ],
   }
 
+  cron { 'organize_downloads' :
+    ensure  => present,
+    command => "/home/${local_user}/bin/organize-downloads.sh",
+    user    => $local_user,
+    minute  => 10,
+    hour    => [ 10, 17 ],
+  }
+  
   # Desktop configuration
   file { "/home/${local_user}/.config/user-dirs.dirs" :
     owner  => $local_user,
