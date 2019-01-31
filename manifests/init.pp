@@ -71,6 +71,20 @@ class desktop (
     source => 'puppet:///modules/desktop/user-dirs.dirs',
   }
 
+  file { '/etc/X11/xenodm/Xsetup_0' :
+    owner  => root,
+    group  => wheel,
+    mode   => '0755',
+    source => 'puppet:///modules/desktop/Xsetup_0',
+  }
+
+  file { '/etc/X11/xenodm/Xsession' :
+    owner  => root,
+    group  => wheel,
+    mode   => '0755',
+    source => 'puppet:///modules/desktop/Xsession',
+  }
+
   # Fix privoxy
   file { '/etc/monitrc' :
     owner  => root,
