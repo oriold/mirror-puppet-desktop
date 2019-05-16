@@ -12,6 +12,7 @@ class desktop (
   $screensaver_directory = '/Repos/imagen/fondos',
   $screensaver_text      = '/usr/games/fortune -o',
   $vm_network_c          = '192.168.20.',
+  $xhosts                = undef,
 
 ) {
 
@@ -78,6 +79,20 @@ class desktop (
     source => 'puppet:///modules/desktop/Xsetup_0',
   }
 
+  file { '/etc/X11/xenodm/Xservers' :
+    owner  => root,
+    group  => wheel,
+    mode   => '0444',
+    source => 'puppet:///modules/desktop/Xservers',
+  }
+
+  file { '/etc/X0.hosts' :
+    owner   => root,
+    group   => wheel,
+    mode    => '0644',
+    content => template('desktop/X0.hosts.erb'),
+  }
+
   file { '/etc/X11/xenodm/Xsession' :
     owner  => root,
     group  => wheel,
@@ -111,6 +126,32 @@ class desktop (
   service { 'monit' :
     ensure => running,
     enable => true,
+  }
+
+  # Hotplugd
+  file { [ '/mnt/external',
+           '/mnt/kingston',
+           '/mnt/transcend',
+         ] :
+           ensure => directory,
+           owner  => root,
+           group  => wheel,
+           mode   => '0755',
+  }
+
+  file { '/etc/hotplug' :
+    ensure => directory,
+    owner  => root,
+    group  => wheel,
+    mode   => '0755',
+  }
+
+  file { '/etc/hotplug/attach' :
+    owner   => root,
+    group   => wheel,
+    mode    => '0755',
+    source  => 'puppet:///modules/desktop/attach',
+    require => File['/etc/hotplug'],
   }
 
   # Virtual machines
