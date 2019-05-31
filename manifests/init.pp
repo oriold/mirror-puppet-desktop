@@ -132,6 +132,7 @@ class desktop (
   file { [ '/mnt/external',
            '/mnt/kingston',
            '/mnt/transcend',
+           '/mnt/olympus',
          ] :
            ensure => directory,
            owner  => root,

@@ -18,6 +18,9 @@ case $DEVCLASS in
         DataTraveler*120*)
             mount_msdos -o rw,noatime -m 750 -u 1000 -g 1000 /dev/"$DEVNAME"i /mnt/kingston
             ;;
+	DVR)
+	    mount_msdos -o rw,noatime -m 750 -u 1000 -g 1000 /dev/"$DEVNAME"i /mnt/olympus
+	    ;;
     esac
     ;;
 3)
