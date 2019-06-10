@@ -10,10 +10,10 @@ case $DEVCLASS in
        sed -n '/^label: /s/^label: //p'`
     case $disklabel in
         HTS723232A7A364*)
-            mount.exfat -o rw,dmask=027,fmask=137,uid=1000,gid=1000,noatime /dev/"$DEVNAME"i /mnt/external
+	    mount_msdos -o rw,noatime -m 750 -u 1000 -g 1000 /dev/"$DEVNAME"i /mnt/external
             ;;
         Transcend*64GB*)
-            mount.exfat -o rw,dmask=027,fmask=137,uid=1000,gid=1000,noatime /dev/"$DEVNAME"i /mnt/transcend
+            mount_msdos -o rw,noatime -m 750 -u 1000 -g 1000 /dev/"$DEVNAME"i /mnt/transcend
             ;;
         DataTraveler*120*)
             mount_msdos -o rw,noatime -m 750 -u 1000 -g 1000 /dev/"$DEVNAME"i /mnt/kingston
