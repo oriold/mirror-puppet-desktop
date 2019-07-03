@@ -79,7 +79,7 @@ my @blockedhosts_uniq = uniq(@blockedhosts);
 
 my $block;
 foreach $block (@blockedhosts_uniq) {
-    print "$block\n";
+    print FILE "$block\n";
 }
 
 close(FILE);
