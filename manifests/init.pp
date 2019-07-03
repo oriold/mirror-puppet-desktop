@@ -178,5 +178,21 @@ class desktop (
     content => template('desktop/xscreensaver.erb'),
   }
 
+  # Unwind
+  file { '/usr/local/bin/unwind-block-hosts.pl' :
+    owner   => root,
+    group   => 0,
+    mode    => '0755',
+    content => template('desktop/unwind-block-hosts.pl.erb'),
+  }
+
+  cron { 'unwind-block' :
+    ensure  => present,
+    command => "/usr/local/bin/unwind-block-hosts.pl > /dev/null 2>&1",
+    user    => root,
+    minute  => 11,
+    hour    => 11,
+  }
+
 }
 
