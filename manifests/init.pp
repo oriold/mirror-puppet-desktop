@@ -2,6 +2,7 @@
 
 class desktop (
 
+  $icon_theme    = undef,
   $local_user    = undef,
   $pkg_browsers  = undef,
   $pkg_desktop   = undef,
@@ -88,6 +89,27 @@ class desktop (
     group   => wheel,
     mode    => '0640',
     content => template('desktop/vm.dhcpd.conf.erb'),
+  }
+
+  file { "/home/${local_user}/.config" :
+    ensure  => directory,
+    owner   => $local_user,
+    group   => $local_user,
+    mode    => '0750',
+  }
+  ->
+  file { "/home/${local_user}/.config/dunst" :
+    ensure  => directory,
+    owner   => $local_user,
+    group   => $local_user,
+    mode    => '0750',
+  }
+  ->
+  file { "/home/${local_user}/.config/dunst/dunstrc" :
+    owner   => $local_user,
+    group   => $local_user,
+    mode    => '0750',
+    content => template('desktop/dunstrc.erb'),
   }
   
 }
