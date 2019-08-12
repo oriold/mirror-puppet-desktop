@@ -2,17 +2,7 @@
 
 class desktop (
 
-<<<<<<< HEAD
-  $icon_theme    = undef,
-  $local_user    = undef,
-  $pkg_browsers  = undef,
-  $pkg_desktop   = undef,
-  $pkg_games     = undef,
-  $pkg_roguelike = undef,
-  $pkg_security  = undef,
-  $pkg_tools     = undef,
-  $vm_network_c  = '192.168.20.',
-=======
+  $icon_theme            = undef,
   $local_user            = undef,
   $pkg_browsers          = undef,
   $pkg_desktop           = undef,
@@ -24,7 +14,6 @@ class desktop (
   $screensaver_text      = '/usr/games/fortune -o',
   $vm_network_c          = '192.168.20.',
   $xhosts                = undef,
->>>>>>> 25aa797cbea7868af5ebf94d91d5f32eaefeb0b5
 
 ) {
 
