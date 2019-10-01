@@ -101,6 +101,12 @@ class desktop (
     source => 'puppet:///modules/desktop/Xsession',
   }
 
+  file { '/usr/local/bin/markdown' :
+    ensure  => link,
+    target  => '/usr/local/bin/markdown_py-3',
+    require => Package['py3-markdown'],
+  }
+  
   # Fix privoxy
   file { '/etc/monitrc' :
     owner  => root,
