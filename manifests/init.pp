@@ -64,6 +64,16 @@ class desktop (
     minute  => 10,
     hour    => [ 10, 17 ],
   }
+
+  cron { 'install_hooks' :
+    ensure  => present,
+    command => "/home/${local_user}/bin/install-puppet-hooks.sh",
+    user    => $local_user,
+    minute  => 15,
+    hour    => [ 10, 17 ],
+  }
+  
+  # Desktop configuration
   
   # Desktop configuration
   file { "/home/${local_user}/.config/user-dirs.dirs" :
