@@ -240,6 +240,9 @@ class desktop (
       }
     }
 
+    'Archlinux' : {
+    }
+
     default : {
       fail("Not supported on $facts['os']['family']")
     }
