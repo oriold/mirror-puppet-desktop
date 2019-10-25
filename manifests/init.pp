@@ -83,110 +83,6 @@ class desktop (
     source => 'puppet:///modules/desktop/user-dirs.dirs',
   }
 
-  file { '/etc/X11/xenodm/Xsetup_0' :
-    owner  => root,
-    group  => wheel,
-    mode   => '0755',
-    source => 'puppet:///modules/desktop/Xsetup_0',
-  }
-
-  file { '/etc/X11/xenodm/Xservers' :
-    owner  => root,
-    group  => wheel,
-    mode   => '0444',
-    source => 'puppet:///modules/desktop/Xservers',
-  }
-
-  file { '/etc/X0.hosts' :
-    owner   => root,
-    group   => wheel,
-    mode    => '0644',
-    content => template('desktop/X0.hosts.erb'),
-  }
-
-  file { '/etc/X11/xenodm/Xsession' :
-    owner  => root,
-    group  => wheel,
-    mode   => '0755',
-    source => 'puppet:///modules/desktop/Xsession',
-  }
-
-  file { '/usr/local/bin/markdown' :
-    ensure  => link,
-    target  => '/usr/local/bin/markdown_py-3',
-    require => Package['py3-markdown'],
-  }
-  
-  # Fix privoxy
-  file { '/etc/monitrc' :
-    owner  => root,
-    group  => wheel,
-    mode   => '0600',
-    source => 'puppet:///modules/desktop/monitrc',
-    notify => Service['monit'],
-  }
-
-  file { '/etc/monit.d' :
-    ensure => directory,
-    owner  => root,
-    group  => wheel,
-    mode   => '0750',
-  }
-  -> file { '/etc/monit.d/privoxy' :
-    owner  => root,
-    group  => wheel,
-    mode   => '0600',
-    source => 'puppet:///modules/desktop/monit.privoxy',
-    notify => Service['monit'],
-  }
-
-  service { 'monit' :
-    ensure => running,
-    enable => true,
-  }
-
-  # Hotplugd
-  file { [ '/mnt/external',
-           '/mnt/kingston',
-           '/mnt/transcend',
-           '/mnt/olympus',
-         ] :
-           ensure => directory,
-           owner  => root,
-           group  => wheel,
-           mode   => '0755',
-  }
-
-  file { '/etc/hotplug' :
-    ensure => directory,
-    owner  => root,
-    group  => wheel,
-    mode   => '0755',
-  }
-
-  file { '/etc/hotplug/attach' :
-    owner   => root,
-    group   => wheel,
-    mode    => '0755',
-    source  => 'puppet:///modules/desktop/attach',
-    require => File['/etc/hotplug'],
-  }
-
-  # Virtual machines
-  file { '/etc/hostname.vether0' :
-    owner   => root,
-    group   => wheel,
-    mode    => '0640',
-    content => template('desktop/vm.hostname.vether0.erb'),
-  }
-
-  file { '/etc/dhcpd.conf' :
-    owner   => root,
-    group   => wheel,
-    mode    => '0640',
-    content => template('desktop/vm.dhcpd.conf.erb'),
-  }
-
   # dunst
   file { "/home/${local_user}/.config" :
     ensure  => directory,
@@ -217,21 +113,137 @@ class desktop (
     content => template('desktop/xscreensaver.erb'),
   }
 
-  # Unwind
-  file { '/usr/local/bin/unwind-block-hosts.pl' :
-    owner   => root,
-    group   => 0,
-    mode    => '0755',
-    content => template('desktop/unwind-block-hosts.pl.erb'),
-  }
 
-  cron { 'unwind-block' :
-    ensure  => present,
-    command => "/usr/local/bin/unwind-block-hosts.pl > /dev/null 2>&1",
-    user    => root,
-    minute  => 11,
-    hour    => 11,
-  }
+  # Xenodm
+  case $facts['os']['family'] {
 
+    'OpenBSD' : {
+      
+      file { '/etc/X11/xenodm/Xsetup_0' :
+        owner  => root,
+        group  => wheel,
+        mode   => '0755',
+        source => 'puppet:///modules/desktop/Xsetup_0',
+      }
+
+      file { '/etc/X11/xenodm/Xservers' :
+        owner  => root,
+        group  => wheel,
+        mode   => '0444',
+        source => 'puppet:///modules/desktop/Xservers',
+      }
+
+      file { '/etc/X0.hosts' :
+        owner   => root,
+        group   => wheel,
+        mode    => '0644',
+        content => template('desktop/X0.hosts.erb'),
+      }
+
+      file { '/etc/X11/xenodm/Xsession' :
+        owner  => root,
+        group  => wheel,
+        mode   => '0755',
+        source => 'puppet:///modules/desktop/Xsession',
+      }
+
+      file { '/usr/local/bin/markdown' :
+        ensure  => link,
+        target  => '/usr/local/bin/markdown_py-3',
+        require => Package['py3-markdown'],
+      }
+      
+      # Fix privoxy
+      file { '/etc/monitrc' :
+        owner  => root,
+        group  => wheel,
+        mode   => '0600',
+        source => 'puppet:///modules/desktop/monitrc',
+        notify => Service['monit'],
+      }
+
+      file { '/etc/monit.d' :
+        ensure => directory,
+        owner  => root,
+        group  => wheel,
+        mode   => '0750',
+      }
+      -> file { '/etc/monit.d/privoxy' :
+        owner  => root,
+        group  => wheel,
+        mode   => '0600',
+        source => 'puppet:///modules/desktop/monit.privoxy',
+        notify => Service['monit'],
+      }
+
+      service { 'monit' :
+        ensure => running,
+        enable => true,
+      }
+
+      # Hotplugd
+      file { [ '/mnt/external',
+               '/mnt/kingston',
+               '/mnt/transcend',
+               '/mnt/olympus',
+             ] :
+               ensure => directory,
+               owner  => root,
+               group  => wheel,
+               mode   => '0755',
+      }
+
+      file { '/etc/hotplug' :
+        ensure => directory,
+        owner  => root,
+        group  => wheel,
+        mode   => '0755',
+      }
+
+      file { '/etc/hotplug/attach' :
+        owner   => root,
+        group   => wheel,
+        mode    => '0755',
+        source  => 'puppet:///modules/desktop/attach',
+        require => File['/etc/hotplug'],
+      }
+
+      # Virtual machines
+      file { '/etc/hostname.vether0' :
+        owner   => root,
+        group   => wheel,
+        mode    => '0640',
+        content => template('desktop/vm.hostname.vether0.erb'),
+      }
+
+      file { '/etc/dhcpd.conf' :
+        owner   => root,
+        group   => wheel,
+        mode    => '0640',
+        content => template('desktop/vm.dhcpd.conf.erb'),
+      }
+
+      # Unwind
+      file { '/usr/local/bin/unwind-block-hosts.pl' :
+        owner   => root,
+        group   => 0,
+        mode    => '0755',
+        content => template('desktop/unwind-block-hosts.pl.erb'),
+      }
+
+      cron { 'unwind-block' :
+        ensure  => present,
+        command => "/usr/local/bin/unwind-block-hosts.pl > /dev/null 2>&1",
+        user    => root,
+        minute  => 11,
+        hour    => 11,
+      }
+    }
+
+    default : {
+      fail("Not supported on $facts['os']['family']")
+    }
+  }
+  
 }
 
