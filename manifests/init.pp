@@ -17,12 +17,6 @@ class desktop (
 
 ) {
 
-  # Services
-  #service { 'wsmoused' :
-  #  ensure => running,
-  #  enable => true,
-  #}
-    
   # Games
   package { [ $pkg_games, $pkg_roguelike ] :
     ensure => installed,
@@ -48,7 +42,7 @@ class desktop (
     ensure => installed,
   }
 
-  # Files permissions and so on
+  # Crons
   cron { 'fix_permissions' :
     ensure  => present,
     command => "/home/${local_user}/bin/fix_permissions.sh",
@@ -74,16 +68,6 @@ class desktop (
   }
   
   # Desktop configuration
-  
-  # Desktop configuration
-  file { "/home/${local_user}/.config/user-dirs.dirs" :
-    owner  => $local_user,
-    group  => $local_user,
-    mode   => '0640',
-    source => 'puppet:///modules/desktop/user-dirs.dirs',
-  }
-
-  # dunst
   file { "/home/${local_user}/.config" :
     ensure  => directory,
     owner   => $local_user,
@@ -104,6 +88,13 @@ class desktop (
     mode    => '0750',
     content => template('desktop/dunstrc.erb'),
   }
+  ->
+  file { "/home/${local_user}/.config/user-dirs.dirs" :
+    owner  => $local_user,
+    group  => $local_user,
+    mode   => '0640',
+    source => 'puppet:///modules/desktop/user-dirs.dirs',
+  }
   
   # Screensaver
   file { "/home/${local_user}/.xscreensaver" :
@@ -113,8 +104,7 @@ class desktop (
     content => template('desktop/xscreensaver.erb'),
   }
 
-
-  # Xenodm
+  # Specific changes
   case $facts['os']['family'] {
 
     'OpenBSD' : {
