@@ -2,6 +2,8 @@
 
 class desktop (
 
+  $arch_eth              = undef,
+  $arch_wlan             = undef,
   $icon_theme            = undef,
   $local_user            = undef,
   $pkg_browsers          = undef,
@@ -231,6 +233,39 @@ class desktop (
     }
 
     'Archlinux' : {
+
+      package { [ 'lightdm', 'lightdm-gtk-greeter',  'lightdm-gtk-greeter-settings' ] :
+        ensure => installed,
+      }
+
+      service { 'lightdm' :
+        ensure  => running,
+        enable  => true,
+        require => Package['lightdm'],
+      }
+
+      # Bonding
+      file { '/etc/modules-load.d/bonding.conf' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/desktop/Archlinux/bonding.conf',
+      }
+
+      file { '/etc/modprobe.d/bonding.conf' :
+        owner   => root,
+        group   => root,
+        mode    => '0644',
+        content => template('desktop/Archlinux/bonding.modprobe.conf.erb'),
+      }
+
+      file { '/etc/netctl/failover' :
+        owner => root,
+        group => root,
+        mode  => '0644',
+      }
+      
+      
     }
 
     default : {
