@@ -1,0 +1,5 @@
+Description='A wired connection with failover to wireless'
+Interface='bond0'
+Connection=bond
+BindsToInterfaces=('<%= @arch_eth %>' '<%= @arch_wlan %>')
+IP='dhcp'

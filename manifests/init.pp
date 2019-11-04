@@ -14,6 +14,7 @@ class desktop (
   $pkg_tools             = undef,
   $screensaver_directory = '/Repos/imagen/fondos',
   $screensaver_text      = '/usr/games/fortune -o',
+  $trim_enable           = undef,
   $vm_network_c          = '192.168.20.',
   $xhosts                = undef,
 
@@ -260,12 +261,45 @@ class desktop (
       }
 
       file { '/etc/netctl/failover' :
-        owner => root,
-        group => root,
-        mode  => '0644',
+        owner   => root,
+        group   => root,
+        mode    => '0644',
+        content => template('desktop/Archlinux/failover.erb'),
+      }
+
+      file { '/etc/wpa_supplicant/wpa_supplicant-interface0.conf' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/desktop/Archlinux/wpa_supplicant-interface0.conf',
+      }
+
+      file { "/etc/systemd/system/wpa_supplicant@${arch_wlan}.service.d" :
+        ensure => directory,
+        owner  => root,
+        group  => root,
+        mode   => '0755',
+      }
+      ->
+      file { "/etc/systemd/system/wpa_supplicant@${arch_wlan}.service.d/customdependency.conf" :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/desktop/Archlinux/wlan.customdependency.conf',
+      }
+
+      # Filesystem
+      if $trim_enable == true {
+
+        service { 'fstrim.timer' :
+          enable => true,
+        }
       }
       
-      
+      service { 'xfs_scrub_all.timer' :
+        enable => true,
+      }
+
     }
 
     default : {
