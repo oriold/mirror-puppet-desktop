@@ -5,6 +5,7 @@ class desktop (
   $arch_eth              = undef,
   $arch_wlan             = undef,
   $icon_theme            = undef,
+  $lightdm_background    = '/usr/share/pixmaps/archlinux.png',
   $local_user            = undef,
   $pkg_browsers          = undef,
   $pkg_desktop           = undef,
@@ -235,14 +236,31 @@ class desktop (
 
     'Archlinux' : {
 
-      package { [ 'lightdm', 'lightdm-gtk-greeter',  'lightdm-gtk-greeter-settings' ] :
+      package { [ 'lightdm', 'lightdm-gtk-greeter',  'lightdm-gtk-greeter-settings', 'accountsservice' ] :
         ensure => installed,
+      }
+
+      file { "/var/lib/AccountsService/icons/${local_user}.png" :
+        owner   => root,
+        group   => root,
+        mode    => '0644',
+        source  => 'puppet:///modules/desktop/Archlinux/avatar.png',
+        require => Package['accountsservice'],
+      }
+      ->
+      file { '/etc/lightdm/lightdm-gtk-greeter.conf' :
+        owner   => root,
+        group   => root,
+        mode    => '0644',
+        content => template('desktop/Archlinux/lightdm-gtk-greeter.conf.erb'),
       }
 
       service { 'lightdm' :
         ensure  => running,
         enable  => true,
-        require => Package['lightdm'],
+        require => [ Package['lightdm'],
+                     File['/etc/lightdm/lightdm-gtk-greeter.conf'],
+                   ],
       }
 
       # Bonding
@@ -267,6 +285,13 @@ class desktop (
         content => template('desktop/Archlinux/failover.erb'),
       }
 
+      file { '/etc/netctl/virtual' :
+        owner   => root,
+        group   => root,
+        mode    => '0644',
+        content => template('desktop/Archlinux/virtual.erb'),
+      }
+
       file { '/etc/wpa_supplicant/wpa_supplicant-interface0.conf' :
         owner  => root,
         group  => root,
@@ -288,18 +313,80 @@ class desktop (
         source => 'puppet:///modules/desktop/Archlinux/wlan.customdependency.conf',
       }
 
+      file { '/etc/netctl/bridge0' :
+        owner   => root,
+        group   => root,
+        mode    => '0644',
+        content => template('desktop/Archlinux/bridge.erb'),
+      }
+      ->
+      file { "/etc/systemd/system/netctl@bridge0.service.d/customdependency.conf" :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/desktop/Archlinux/bridge0.customdependency.conf',
+      }
+
+
       # Filesystem
       if $trim_enable == true {
 
         service { 'fstrim.timer' :
           enable => true,
         }
+        
       }
       
       service { 'xfs_scrub_all.timer' :
         enable => true,
       }
 
+      # Unbound
+      package { 'unbound' :
+        ensure => installed,
+      }
+
+      file { '/etc/unbound' :
+        ensure  => directory,
+        owner   => unbound,
+        group   => root,
+        mode    => '0755',
+        require => Package['unbound'],
+      }
+      ->
+      file { '/etc/unbound/root.hints' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/desktop/Archlinux/root.hints',
+      }
+      ->
+      file { '/etc/unbound/unbound.conf' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/desktop/Archlinux/unbound.conf',
+      }
+
+      service { 'unbound' :
+        ensure  => running,
+        enable  => true,
+        require => File['/etc/unbound/unbound.conf'],
+      }
+      
+      # Cups
+      service { 'org.cups.cupsd' :
+        ensure  => running,
+        enable  => true,
+        require => Package['cups'],
+      }
+
+      file { '/usr/local/bin/lpr' :
+        ensure  => link,
+        target  => '/bin/lpr',
+        require => Package['cups'],
+      }
+      
     }
 
     default : {
