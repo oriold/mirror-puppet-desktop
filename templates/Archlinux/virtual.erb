@@ -1,3 +1,5 @@
 Description='Virtual ethernet'
 Interface='vether0'
 Connection=dummy
+IP=static
+Address=('<%= @vm_network_c %>1/24')
