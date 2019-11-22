@@ -313,21 +313,6 @@ class desktop (
         source => 'puppet:///modules/desktop/Archlinux/wlan.customdependency.conf',
       }
 
-      file { '/etc/netctl/bridge0' :
-        owner   => root,
-        group   => root,
-        mode    => '0644',
-        content => template('desktop/Archlinux/bridge.erb'),
-      }
-      ->
-      file { "/etc/systemd/system/netctl@bridge0.service.d/customdependency.conf" :
-        owner  => root,
-        group  => root,
-        mode   => '0644',
-        source => 'puppet:///modules/desktop/Archlinux/bridge0.customdependency.conf',
-      }
-
-
       # Filesystem
       if $trim_enable == true {
 
