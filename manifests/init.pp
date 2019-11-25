@@ -5,7 +5,7 @@ class desktop (
   $arch_eth              = undef,
   $arch_wlan             = undef,
   $icon_theme            = undef,
-  $lightdm_background    = '/usr/share/pixmaps/archlinux.png',
+  $lightdm_background    = '/usr/share/backgrounds/gnome/Fabric.jpg',
   $local_user            = undef,
   $pkg_browsers          = undef,
   $pkg_desktop           = undef,
@@ -236,7 +236,12 @@ class desktop (
 
     'Archlinux' : {
 
-      package { [ 'lightdm', 'lightdm-gtk-greeter',  'lightdm-gtk-greeter-settings', 'accountsservice' ] :
+      package { [
+        'lightdm',
+        'lightdm-gtk-greeter',
+        'lightdm-gtk-greeter-settings',
+        'accountsservice',
+        'gnome-backgrounds' ] :
         ensure => installed,
       }
 
