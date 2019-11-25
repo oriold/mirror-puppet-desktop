@@ -14,7 +14,7 @@ class desktop (
   $pkg_security          = undef,
   $pkg_tools             = undef,
   $screensaver_directory = '/Repos/imagen/fondos',
-  $screensaver_text      = '/usr/games/fortune -o',
+  $screensaver_text      = '/usr/bin/fortune',
   $trim_enable           = undef,
   $vm_network_c          = '192.168.20.',
   $xhosts                = undef,
@@ -278,18 +278,11 @@ class desktop (
         content => template('desktop/Archlinux/bonding.modprobe.conf.erb'),
       }
 
-      file { '/etc/netctl/failover' :
+      file { '/etc/netctl/bond0' :
         owner   => root,
         group   => root,
         mode    => '0644',
-        content => template('desktop/Archlinux/failover.erb'),
-      }
-
-      file { '/etc/netctl/virtual' :
-        owner   => root,
-        group   => root,
-        mode    => '0644',
-        content => template('desktop/Archlinux/virtual.erb'),
+        content => template('desktop/Archlinux/bond0.erb'),
       }
 
       file { '/etc/wpa_supplicant/wpa_supplicant-interface0.conf' :
