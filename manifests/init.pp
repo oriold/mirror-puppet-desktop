@@ -409,6 +409,15 @@ class desktop (
           mode   => '0755',
         }
 
+        file { '/etc/nfs.conf' :
+          owner   => root,
+          group   => root,
+          mode    => '0644',
+          source  => 'puppet:///modules/desktop/Archlinux/nfs.conf',
+          require => Package['nfs-utils'],
+          notify  => Serice['nfs-server'],
+        }
+        
         file { "/etc/exports.d/${local_user}.exports" :
           owner   => root,
           group   => root,
