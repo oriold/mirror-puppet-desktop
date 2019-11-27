@@ -415,7 +415,7 @@ class desktop (
           mode    => '0644',
           source  => 'puppet:///modules/desktop/Archlinux/nfs.conf',
           require => Package['nfs-utils'],
-          notify  => Serice['nfs-server'],
+          notify  => Service['nfs-server'],
         }
         
         file { "/etc/exports.d/${local_user}.exports" :
