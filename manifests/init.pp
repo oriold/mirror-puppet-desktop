@@ -237,6 +237,17 @@ class desktop (
 
     'Archlinux' : {
 
+      # Power
+      package { 'acpid' :
+        ensure => installed,
+      }
+
+      service { 'acpid' :
+        ensure  => running,
+        enable  => true,
+        require => Package['acpid'],
+      }
+
       package { [
         'lightdm',
         'lightdm-gtk-greeter',
