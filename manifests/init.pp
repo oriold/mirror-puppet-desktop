@@ -7,6 +7,7 @@ class desktop (
   $icon_theme            = undef,
   $lightdm_background    = '/usr/share/backgrounds/gnome/Fabric.jpg',
   $local_user            = undef,
+  $nfs_share_home        = undef,
   $pkg_browsers          = undef,
   $pkg_desktop           = undef,
   $pkg_games             = undef,
@@ -382,44 +383,47 @@ class desktop (
       }
 
       # NFS home sharing
-      package { 'nfs-utils' :
-        ensure => installed,
-      }
+      if ( $nfs_share_home ) {
+        
+        package { 'nfs-utils' :
+          ensure => installed,
+        }
 
-      service { 'nfs-server' :
-        ensure  => running,
-        enable  => true,
-        require => Package['nfs-utils'],
-      }
+        service { 'nfs-server' :
+          ensure  => running,
+          enable  => true,
+          require => Package['nfs-utils'],
+        }
 
-      file { '/export' :
-        ensure => directory,
-        owner  => root,
-        group  => root,
-        mode   => '0755',
-      }
-      ->
-      file { '/export/home' :
-        ensure => directory,
-        owner  => root,
-        group  => root,
-        mode   => '0755',
-      }
+        file { '/export' :
+          ensure => directory,
+          owner  => root,
+          group  => root,
+          mode   => '0755',
+        }
+        ->
+        file { '/export/home' :
+          ensure => directory,
+          owner  => root,
+          group  => root,
+          mode   => '0755',
+        }
 
-      file { "/etc/exports.d/${local_user}.exports" :
-        owner   => root,
-        group   => root,
-        mode    => '0644',
-        content => template('desktop/Archlinux/local_user.exports.erb'),
-        require => Package['nfs-utils'],
-        notify  => Service['nfs-server'],
-      }
-      
-      file_line { 'fstab_bind_home' :
-        path    => '/etc/fstab',
-        line    => '/home    /export/home   none    bind  0  0',
-        match   => '^*/export/home*',
-        require => File['/export/home'],
+        file { "/etc/exports.d/${local_user}.exports" :
+          owner   => root,
+          group   => root,
+          mode    => '0644',
+          content => template('desktop/Archlinux/local_user.exports.erb'),
+          require => Package['nfs-utils'],
+          notify  => Service['nfs-server'],
+        }
+        
+        file_line { 'fstab_bind_home' :
+          path    => '/etc/fstab',
+          line    => '/home    /export/home   none    bind  0  0',
+          match   => '^*/export/home*',
+          require => File['/export/home'],
+        }
       }
       
     }
