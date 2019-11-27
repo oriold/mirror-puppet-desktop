@@ -380,6 +380,33 @@ class desktop (
         enable  => true,
         require => Package['docker'],
       }
+
+      # NFS home sharing
+      package { 'nfs-utils' :
+        ensure => installed,
+      }
+
+      file { '/export' :
+        ensure => directory,
+        owner  => root,
+        group  => root,
+        mode   => '0755',
+      }
+      ->
+      file { '/export/home' :
+        ensure => directory,
+        owner  => root,
+        group  => root,
+        mode   => '0755',
+      }
+
+      file_line { 'fstab_bind_home' :
+        path    => '/etc/fstab',
+        line    => '/home    /export/home   none    bind  0  0',
+        match   => '^*/export/home*',
+        require => File['/export/home'],
+      }
+      
       
     }
 
