@@ -371,7 +371,7 @@ class desktop (
       }
 
       # Docker
-      package { 'docker' :
+      package { [ 'docker', 'docker-compose', 'docker-machine' ] :
         ensure => installed,
       }
 
