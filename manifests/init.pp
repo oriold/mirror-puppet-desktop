@@ -386,6 +386,12 @@ class desktop (
         ensure => installed,
       }
 
+      service { 'nfs-server' :
+        ensure  => running,
+        enable  => true,
+        require => Package['nfs-utils'],
+      }
+
       file { '/export' :
         ensure => directory,
         owner  => root,
@@ -400,13 +406,21 @@ class desktop (
         mode   => '0755',
       }
 
+      file { "/etc/exports.d/${local_user}.exports" :
+        owner   => root,
+        group   => root,
+        mode    => '0644',
+        content => template('desktop/Archlinux/local_user.exports.erb'),
+        require => Package['nfs-utils'],
+        notify  => Service['nfs-server'],
+      }
+      
       file_line { 'fstab_bind_home' :
         path    => '/etc/fstab',
         line    => '/home    /export/home   none    bind  0  0',
         match   => '^*/export/home*',
         require => File['/export/home'],
       }
-      
       
     }
 
