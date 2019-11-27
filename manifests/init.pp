@@ -369,6 +369,17 @@ class desktop (
         target  => '/bin/lpr',
         require => Package['cups'],
       }
+
+      # Docker
+      package { 'docker' :
+        ensure => installed,
+      }
+
+      service { 'docker' :
+        ensure  => running,
+        enable  => true,
+        require => Package['docker'],
+      }
       
     }
 
