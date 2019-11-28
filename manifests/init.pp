@@ -387,6 +387,10 @@ class desktop (
         ensure => installed,
       }
 
+      package { [ 'kubectl', 'kubectx', 'minikube' ] :
+        ensure => installed,
+      }
+      
       service { 'docker' :
         ensure  => running,
         enable  => true,
