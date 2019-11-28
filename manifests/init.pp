@@ -227,7 +227,7 @@ class desktop (
       
       file { '/etc/mail/smtpd.conf' :
         owner   => root,
-        group   => root,
+        group   => wheel,
         mode    => '0644',
         content => template('desktop/OpenBSD/smtpd.conf.erb'),
         notify  => Service['smtpd'],
@@ -235,7 +235,7 @@ class desktop (
       ->
       file { '/etc/mail/secrets-sample' :
         owner  => root,
-        group  => root,
+        group  => wheel,
         mode   => '0644',
         source => 'puppet:///module/desktop/OpenBSD/secrets-sample',
       }
