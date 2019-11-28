@@ -4,7 +4,7 @@
 # See smtpd.conf(5) for more information.
 
 table aliases file:/etc/smtpd/aliases
-table secrets db:/etc/mail/secrets.db
+table secrets file:/etc/smtpd/secrets
 
 # To accept external mail, replace with: listen on all
 #
