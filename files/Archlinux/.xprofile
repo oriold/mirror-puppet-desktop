@@ -1,0 +1,60 @@
+#!/bin/sh
+#
+
+umask 027
+
+## Proxy
+#export http_proxy="http://localhost:8118"
+#export https_proxy="http://localhost:8118"
+#export no_proxy=".mtld.mobi, .afilias.tech, .dotmobi.mobi, .the-grid.xyz"
+
+#export HTTP_PROXY="http://localhost:8118"
+#export HTTPS_PROXY="http://localhost:8118"
+#export NO_PROXY=".mtld.mobi, .afilias.tech, .dotmobi.mobi, .the-grid.xyz"
+
+## Misc
+#export MOZ_ACCELERATED=1
+#export MOZ_WEBRENDER=1
+#export QT_QPA_PLATFORMTHEME=qt5ct
+
+## urxvtd
+urxvtd -q -o -f
+
+## Agents
+if [ -x /usr/bin/gpg-agent ]; then
+    export GPG_TTY=$(tty)
+    eval "$(/usr/bin/gpg-agent --daemon)"
+fi
+if [ -x /usr/bin/ssh-agent ]; then
+    eval "$(/usr/bin/ssh-agent)"
+fi
+
+## Mouse & Keyboard
+setxkbmap -layout es,ru -option esperanto:qwerty -option grp:shift_caps_toggle -option grp_led:caps
+
+## Xorg stuff
+xset b off
+xrdb ~/.Xresources
+xcompmgr -c &
+xmodmap ~/.xmodmap
+
+## Wallpaper (uses feh)
+sh ~/.fehbg &
+
+## Screensaver
+xscreensaver -no-splash &
+
+## Redshift
+#redshift-gtk &
+
+## HPlip
+/usr/bin/hp-systray &
+
+## Clipboard
+autocutsel -fork &
+autocutsel -fork -selection PRIMARY &
+
+## Dunst
+dunst &
+
+#exec ck-launch-session dbus-launch --exit-with-session /usr/bin/i3

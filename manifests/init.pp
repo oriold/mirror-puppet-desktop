@@ -119,28 +119,28 @@ class desktop (
         owner  => root,
         group  => wheel,
         mode   => '0755',
-        source => 'puppet:///modules/desktop/Xsetup_0',
+        source => 'puppet:///modules/desktop/OpenBSD/Xsetup_0',
       }
 
       file { '/etc/X11/xenodm/Xservers' :
         owner  => root,
         group  => wheel,
         mode   => '0444',
-        source => 'puppet:///modules/desktop/Xservers',
+        source => 'puppet:///modules/desktop/OpenBSD/Xservers',
       }
 
       file { '/etc/X0.hosts' :
         owner   => root,
         group   => wheel,
         mode    => '0644',
-        content => template('desktop/X0.hosts.erb'),
+        content => template('desktop/OpenBSD/X0.hosts.erb'),
       }
 
       file { '/etc/X11/xenodm/Xsession' :
         owner  => root,
         group  => wheel,
         mode   => '0755',
-        source => 'puppet:///modules/desktop/Xsession',
+        source => 'puppet:///modules/desktop/OpenBSD/Xsession',
       }
 
       file { '/usr/local/bin/markdown' :
@@ -154,7 +154,7 @@ class desktop (
         owner  => root,
         group  => wheel,
         mode   => '0600',
-        source => 'puppet:///modules/desktop/monitrc',
+        source => 'puppet:///modules/desktop/OpenBSD/monitrc',
         notify => Service['monit'],
       }
 
@@ -168,7 +168,7 @@ class desktop (
         owner  => root,
         group  => wheel,
         mode   => '0600',
-        source => 'puppet:///modules/desktop/monit.privoxy',
+        source => 'puppet:///modules/desktop/OpenBSD/monit.privoxy',
         notify => Service['monit'],
       }
 
@@ -200,7 +200,7 @@ class desktop (
         owner   => root,
         group   => wheel,
         mode    => '0755',
-        source  => 'puppet:///modules/desktop/attach',
+        source  => 'puppet:///modules/desktop/OpenBSD/attach',
         require => File['/etc/hotplug'],
       }
 
@@ -209,14 +209,35 @@ class desktop (
         owner   => root,
         group   => wheel,
         mode    => '0640',
-        content => template('desktop/vm.hostname.vether0.erb'),
+        content => template('desktop/OpenBSD/vm.hostname.vether0.erb'),
       }
 
       file { '/etc/dhcpd.conf' :
         owner   => root,
         group   => wheel,
         mode    => '0640',
-        content => template('desktop/vm.dhcpd.conf.erb'),
+        content => template('desktop/OpenBSD/vm.dhcpd.conf.erb'),
+      }
+
+      # SMTP
+      service { 'smtpd' :
+        ensure  => running,
+        enable  => true,
+      }
+      
+      file { '/etc/mail/smtpd.conf' :
+        owner   => root,
+        group   => root,
+        mode    => '0644',
+        content => template('desktop/OpenBSD/smtpd.conf.erb'),
+        notify  => Service['smtpd'],
+      }
+      ->
+      file { '/etc/mail/secrets-sample' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///module/desktop/OpenBSD/secrets-sample',
       }
 
       # Unwind
@@ -224,7 +245,7 @@ class desktop (
         owner   => root,
         group   => 0,
         mode    => '0755',
-        content => template('desktop/unwind-block-hosts.pl.erb'),
+        content => template('desktop/OpenBSD/unwind-block-hosts.pl.erb'),
       }
 
       cron { 'unwind-block' :
