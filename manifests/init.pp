@@ -16,6 +16,7 @@ class desktop (
   $pkg_tools             = undef,
   $screensaver_directory = '/Repos/imagen/fondos',
   $screensaver_text      = '/usr/bin/fortune',
+  $smtp_relay_url        = 'smtp+tls://secret@coms.the-grid.xyz:587',
   $trim_enable           = undef,
   $vm_network_c          = '192.168.20.',
   $xhosts                = undef,
@@ -382,6 +383,33 @@ class desktop (
         require => Package['cups'],
       }
 
+      # SMTP
+      package { 'opensmtpd' :
+        ensure => installed,
+      }
+
+      service { 'smtpd' :
+        ensure  => running,
+        enable  => true,
+        require => Package['opensmtpd'],
+      }
+      
+      file { '/etc/smtpd/smtpd.conf' :
+        owner   => root,
+        group   => root,
+        mode    => '0644',
+        content => template('desktop/Archlinux/smtpd.conf.erb'),
+        require => Package['opensmtpd'],
+        notify  => Service['smtpd'],
+      }
+      ->
+      file { '/etc/smtpd/secrets-sample' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///module/desktop/Archlinux/secrets-sample',
+      }
+      
       # Docker
       package { [ 'docker', 'docker-compose', 'docker-machine' ] :
         ensure => installed,
