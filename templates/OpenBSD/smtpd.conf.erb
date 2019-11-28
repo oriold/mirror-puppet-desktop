@@ -8,7 +8,7 @@ table secrets db:/etc/mail/secrets.db
 
 # To accept external mail, replace with: listen on all
 #
-listen on localhost
+listen on lo0
 
 action "local" mbox alias <aliases>
 action "relay" relay host <%= @smtp_relay_url %> auth <secrets>
