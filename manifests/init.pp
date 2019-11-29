@@ -237,7 +237,7 @@ class desktop (
         owner  => root,
         group  => wheel,
         mode   => '0644',
-        source => 'puppet:///module/desktop/OpenBSD/secrets-sample',
+        source => 'puppet:///modules/desktop/OpenBSD/secrets-sample',
       }
 
       # Unwind
@@ -428,7 +428,7 @@ class desktop (
         owner  => root,
         group  => root,
         mode   => '0644',
-        source => 'puppet:///module/desktop/Archlinux/secrets-sample',
+        source => 'puppet:///modules/desktop/Archlinux/secrets-sample',
       }
       
       # Docker
