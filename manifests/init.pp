@@ -287,6 +287,13 @@ class desktop (
         require => Package['accountsservice'],
       }
       ->
+      file { "/var/lib/AccountsService/users/${local_user}" :
+        owner   => root,
+        group   => root,
+        mode    => '0644',
+        content => template('desktop/Archlinux/AccountsService.user.erb'),
+      }
+      ->
       file { '/etc/lightdm/lightdm-gtk-greeter.conf' :
         owner   => root,
         group   => root,
@@ -430,6 +437,14 @@ class desktop (
         mode   => '0644',
         source => 'puppet:///modules/desktop/Archlinux/secrets-sample',
       }
+
+      # libvirt
+      file { '/etc/polkit-1/rules.d/50-libvirt.rules' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/desktop/Archlinux/50-libvirt.rules',
+      }
       
       # Docker
       package { [ 'docker', 'docker-compose', 'docker-machine' ] :
@@ -444,6 +459,13 @@ class desktop (
         ensure  => running,
         enable  => true,
         require => Package['docker'],
+      }
+
+      file { '/home/docker' :
+        ensure => directory,
+        owner  => root,
+        group  => wheel,
+        mode   => '0775',
       }
 
       # NFS home sharing
