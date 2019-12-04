@@ -4,6 +4,9 @@ class desktop (
 
   $arch_eth              = undef,
   $arch_wlan             = undef,
+  $dhcp_hostname         = 'as-36871',
+  $dhcp_nameservers      = undef,
+  $dhcp_domain_search    = 'ie.the-grid.xyz',
   $icon_theme            = undef,
   $lightdm_background    = '/usr/share/backgrounds/gnome/Fabric.jpg',
   $local_user            = undef,
@@ -101,7 +104,14 @@ class desktop (
     mode   => '0640',
     source => 'puppet:///modules/desktop/user-dirs.dirs',
   }
-  
+
+  file { '/etc/dhclient.conf' :
+    owner   => root,
+    group   => 0,
+    mode    => '0644',
+    content => template('desktop/dhclient.conf.erb'),
+  }
+    
   # Screensaver
   file { "/home/${local_user}/.xscreensaver" :
     owner   => $local_user,
