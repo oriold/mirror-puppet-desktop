@@ -17,4 +17,6 @@ send host-name "<%= @dhcp_hostname %>";
 <% if @dhcp_nameservers %>
 supersede domain-name-servers <%= @dhcp_nameservers %>;
 <% end -%>
+<% if @dhcp_domain_search %>
 supersede domain-name "<%= @dhcp_domain_search %>";
+<% end -%>
