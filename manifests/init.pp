@@ -280,6 +280,20 @@ class desktop (
         require => Package['acpid'],
       }
 
+      file { '/usr/local/bin/zzz' :
+        owner  => root,
+        group  => root,
+        mode   => '0755',
+        source => 'puppet:///modules/desktop/Archlinux/zzz',
+      }
+
+      file { '/usr/local/bin/ZZZ' :
+        owner  => root,
+        group  => root,
+        mode   => '0755',
+        source => 'puppet:///modules/desktop/Archlinux/ZZZ',
+      }
+      
       package { [
         'lightdm',
         'lightdm-gtk-greeter',
