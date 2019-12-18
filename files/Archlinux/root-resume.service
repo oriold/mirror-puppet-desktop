@@ -1,0 +1,10 @@
+[Unit]
+Description=Local resume actions
+After=suspend.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/resume.sh
+
+[Install]
+WantedBy=suspend.target

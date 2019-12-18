@@ -1,0 +1,11 @@
+[Unit]
+Description=User suspend actions
+Before=sleep.target
+
+[Service]
+User=%I
+Type=simple
+ExecStart=/home/%I/bin/suspend.sh
+
+[Install]
+WantedBy=sleep.target

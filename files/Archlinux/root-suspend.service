@@ -1,0 +1,10 @@
+[Unit]
+Description=Local suspend actions
+Before=sleep.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/suspend.sh
+
+[Install]
+WantedBy=sleep.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=User resume actions
+After=suspend.target
+
+[Service]
+User=%I
+Type=simple
+ExecStart=/home/%I/bin/resume.sh
+
+[Install]
+WantedBy=suspend.target

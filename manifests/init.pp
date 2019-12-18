@@ -293,6 +293,34 @@ class desktop (
         mode   => '0755',
         source => 'puppet:///modules/desktop/Archlinux/ZZZ',
       }
+
+      file { '/etc/systemd/system/root-resume.service' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/desktop/Archlinux/root-resume.service',
+      }
+
+      file { '/etc/systemd/system/root-suspend.service' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/desktop/Archlinux/root-suspend.service',
+      }
+
+      file { '/etc/systemd/system/resume@.service' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/desktop/Archlinux/resume@.service',
+      }
+
+      file { '/etc/systemd/system/suspend@.service' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/desktop/Archlinux/suspend@.service',
+      }
       
       package { [
         'lightdm',
@@ -504,6 +532,20 @@ class desktop (
         owner  => root,
         group  => wheel,
         mode   => '0775',
+      }
+
+      file { '/etc/systemd/system/docker.service.d' :
+        ensure => directory,
+        owner  => root,
+        group  => root,
+        mode   => '0755',
+      }
+      ->
+      file { '/etc/systemd/system/docker.service.d/customdependency.conf' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/desktop/Archlinux/docker.customdependency.conf',
       }
 
       # NFS home sharing
