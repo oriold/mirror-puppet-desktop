@@ -410,20 +410,6 @@ class desktop (
         mode   => '0644',
         source => 'puppet:///modules/desktop/Archlinux/wlan.customdependency.conf',
       }
-
-      file { '/etc/systemd/system/shorewall.service.d' :
-        ensure => directory,
-        owner  => root,
-        group  => root,
-        mode   => '0755',
-      }
-      ->
-      file { '/etc/systemd/system/shorewall.service.d/customdependency.conf' :
-        owner  => root,
-        group  => root,
-        mode   => '0644',
-        source => 'puppet:///modules/desktop/Archlinux/shorewall.customdependency.conf',
-      }
       
       # Filesystem
       if $trim_enable == true {
