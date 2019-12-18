@@ -269,6 +269,13 @@ class desktop (
 
     'Archlinux' : {
 
+      # Change umask
+      file_line { 'change_umask' :
+        path  => '/etc/profile',
+        line  => 'umask 027',
+        match => '^umask',
+      }
+
       # Power
       package { 'acpid' :
         ensure => installed,
