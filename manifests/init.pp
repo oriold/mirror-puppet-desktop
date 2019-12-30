@@ -7,6 +7,7 @@ class desktop (
   $dhcp_hostname         = 'as-36871',
   $dhcp_nameservers      = undef,
   $dhcp_domain_search    = undef,
+  $hidpi_hacks           = undef,
   $icon_theme            = undef,
   $lightdm_background    = '/usr/share/backgrounds/gnome/Fabric.jpg',
   $local_user            = undef,
