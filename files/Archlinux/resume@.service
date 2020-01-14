@@ -5,6 +5,7 @@ After=suspend.target
 [Service]
 User=%I
 Type=simple
+ExecStartPre=/usr/bin/sleep 10
 ExecStart=/home/%I/bin/resume.sh
 
 [Install]
