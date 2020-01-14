@@ -71,7 +71,7 @@ class desktop (
 
   cron { 'install_hooks' :
     ensure  => present,
-    command => "/home/${local_user}/bin/install-puppet-hooks.sh",
+    command => "/home/${local_user}/bin/install-hooks.sh",
     user    => $local_user,
     minute  => 15,
     hour    => [ 10, 17 ],
