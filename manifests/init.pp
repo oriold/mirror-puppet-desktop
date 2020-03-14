@@ -555,20 +555,6 @@ class desktop (
           require => Package['nfs-utils'],
         }
 
-        file { '/export' :
-          ensure => directory,
-          owner  => root,
-          group  => root,
-          mode   => '0755',
-        }
-        ->
-        file { '/export/home' :
-          ensure => directory,
-          owner  => root,
-          group  => root,
-          mode   => '0755',
-        }
-
         file { '/etc/nfs.conf' :
           owner   => root,
           group   => root,
@@ -587,12 +573,6 @@ class desktop (
           notify  => Service['nfs-server'],
         }
         
-        file_line { 'fstab_bind_home' :
-          path    => '/etc/fstab',
-          line    => '/home    /export/home   none    bind  0  0',
-          match   => '^*/export/home*',
-          require => File['/export/home'],
-        }
       }
       
     }
