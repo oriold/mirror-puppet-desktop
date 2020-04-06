@@ -55,7 +55,7 @@ class desktop (
   # Crons
   cron { 'fix_permissions' :
     ensure  => present,
-    command => "/home/${local_user}/bin/hskp/fix_permissions.sh",
+    command => "/home/${local_user}/bin/hskp/fix_permissions.sh > /dev/null 2>&1",
     user    => $local_user,
     minute  => 0,
     hour    => [ 10, 17 ],
@@ -71,7 +71,7 @@ class desktop (
 
   cron { 'install_hooks' :
     ensure  => present,
-    command => "/home/${local_user}/bin/hskp/install-hooks.sh",
+    command => "/home/${local_user}/bin/hskp/install-hooks.sh > /dev/null 2>&1",
     user    => $local_user,
     minute  => 15,
     hour    => [ 10, 17 ],
@@ -79,7 +79,7 @@ class desktop (
 
   cron { 'clean_maildirs' :
     ensure  => present,
-    command => "/home/${local_user}/bin/hskp/clean-maildirs.sh",
+    command => "/home/${local_user}/bin/hskp/clean-maildirs.sh > /dev/null 2>&1",
     user    => $local_user,
     minute  => 20,
     hour    => [ 10, 17 ],
