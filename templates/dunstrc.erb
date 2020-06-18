@@ -1,5 +1,5 @@
 [global]
-font = xft:inconsolata:size=12
+font = Roboto Mono 13
 
 # Allow a small subset of html markup:
 #   <b>bold</b>
@@ -69,7 +69,6 @@ hide_duplicates_count = yes
 # the top and down respectevly.
 # The width can be negative.  In this case the actual width is the
 # screen width minus the width defined in within the geometry option.
-#geometry = "250x50-40+40"
 geometry = "330x50-15+49"
 
 # Shrink window if it's smaller than the width.  Will be ignored if
@@ -142,10 +141,10 @@ separator_color = frame
 startup_notification = false
 
 # dmenu path.
-dmenu = /usr/local/bin/dmenu -p dunst:
+dmenu = dmenu -p dunst:
 
 # Browser for opening urls in context menu.
-browser = /usr/local/bin/firefox -new-tab
+browser = firefox -new-tab
 
 # Align icons left/right/off
 icon_position = off
@@ -181,25 +180,22 @@ context = ctrl+shift+period
 [urgency_low]
 # IMPORTANT: colors have to be defined in quotation marks.
 # Otherwise the "#" and following would be interpreted as a comment.
-frame_color = "#3B7C87"
-foreground = "#3B7C87"
+frame_color = "#66ccff"
+foreground = "#0099ff"
 background = "#191311"
-#background = "#2B313C"
-timeout = 4
+timeout = 5
 
 [urgency_normal]
-frame_color = "#5B8234"
-foreground = "#5B8234"
+frame_color = "#ccffcc"
+foreground = "#33cc33"
 background = "#191311"
-#background = "#2B313C"
-timeout = 6
+timeout = 7
 
 [urgency_critical]
-frame_color = "#B7472A"
-foreground = "#B7472A"
+frame_color = "#ff6666"
+foreground = "#ff0000"
 background = "#191311"
-#background = "#2B313C"
-timeout = 8
+timeout = 10
 
 
 # Every section that isn't one of the above is interpreted as a rules to
@@ -221,52 +217,19 @@ timeout = 8
 # NOTE: It might be helpful to run dunst -print in a terminal in order
 # to find fitting options for rules.
 
-[telegram]
-     summary = "Telegram*"
-     urgency = low
+[firefox]
+    desktop_entry = Firefox
+    frame_color = "#ff6600"
+    foreground = "#3399ff"
 
-[incident_response]
-    summary = "Incident Response"
-    urgency = critical
+[emacs]
+    appname = "Emacs"
+    frame_color = "#ffffcc"
+    foreground = "#e6e600"
 
-[cookie_autodelete]
-    summary = "Cookie Autodelete*"
-    urgency = low
+[slack]
+    desktop_entry = Slack
+    frame_color = "#cc33ff"
+    foreground = "#ff3385"
 
-[mu4e_unread]
-    summary = "You have*unread*"
-    urgency = low
-
-#[espeak]
-#    summary = "*"
-#    script = dunst_espeak.sh
-
-#[script-test]
-#    summary = "*script*"
-#    script = dunst_test.sh
-
-#[ignore]
-#    # This notification will not be displayed
-#    summary = "foobar"
-#    format = ""
-
-[signed_on]
-    summary = "Incident Response"
-    urgency = critical
-
-#[signed_off]
-#    appname = Pidgin
-#    summary = *signed off*
-#    urgency = low
-#
-#[says]
-#    appname = Pidgin
-#    summary = *says*
-#    urgency = critical
-#
-#[twitter]
-#    appname = Pidgin
-#    summary = *twitter.com*
-#    urgency = normal
-#
 # vim: ft=cfg
