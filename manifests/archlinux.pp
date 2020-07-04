@@ -1,4 +1,3 @@
-
 # For ArchLinux
 
 class desktop::archlinux (
@@ -29,6 +28,7 @@ class desktop::archlinux (
   package { $pkg_security :
     ensure => installed,
   }
+
   # Change umask
   file_line { 'change_umask' :
     path  => '/etc/profile',
@@ -109,7 +109,7 @@ class desktop::archlinux (
   file { "/var/lib/AccountsService/users/${local_user}" :
     owner   => root,
     group   => root,
-    mode    => '0644',
+    mode    => '0600',
     content => template('desktop/Archlinux/AccountsService.user.erb'),
   }
   ->

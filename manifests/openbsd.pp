@@ -3,7 +3,7 @@
 
 class desktop::openbsd (
 
-){
+) inherits desktop {
 
   # Games
   package { [ $pkg_games, $pkg_roguelike ] :
