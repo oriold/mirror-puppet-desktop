@@ -3,7 +3,7 @@
 
 class desktop::archlinux (
 
-){
+) inherits desktop {
 
   # Games
   package { [ $pkg_games, $pkg_roguelike ] :
