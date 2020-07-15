@@ -230,33 +230,6 @@ class desktop::archlinux (
     require => Package['cups'],
   }
 
-  # SMTP
-  package { 'opensmtpd' :
-    ensure => installed,
-  }
-
-  service { 'smtpd' :
-    ensure  => running,
-    enable  => true,
-    require => Package['opensmtpd'],
-  }
-  
-  file { '/etc/smtpd/smtpd.conf' :
-    owner   => root,
-    group   => root,
-    mode    => '0644',
-    content => template('desktop/Archlinux/smtpd.conf.erb'),
-    require => Package['opensmtpd'],
-    notify  => Service['smtpd'],
-  }
-  ->
-  file { '/etc/smtpd/secrets-sample' :
-    owner  => root,
-    group  => root,
-    mode   => '0644',
-    source => 'puppet:///modules/desktop/Archlinux/secrets-sample',
-  }
-
   # libvirt
   file { '/etc/polkit-1/rules.d/50-libvirt.rules' :
     owner  => root,
