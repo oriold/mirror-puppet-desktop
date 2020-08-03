@@ -20,7 +20,6 @@ class desktop (
   $pkg_tools             = undef,
   $screensaver_directory = '/Repos/imagen/fondos',
   $screensaver_text      = '/usr/bin/fortune',
-  $smtp_relay_url        = 'smtp+tls://secret@coms.the-grid.xyz:587',
   $trim_enable           = undef,
   $vm_network_c          = '192.168.20.',
   $xhosts                = undef,
