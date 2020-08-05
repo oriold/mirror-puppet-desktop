@@ -36,4 +36,20 @@ class desktop::gentoo (
     match => '^umask',
   }
 
+  package { [ 'sys-power/acpi', 'sys-power/acpid', 'app-laptop/laptop-mode-tools' ] :
+    ensure => installed,
+  }
+
+  service { 'acpid' :
+    ensure  => running,
+    enable  => true,
+    require => Package['sys-power/acpid'],
+  }
+
+  service { 'laptop_mode' :
+    ensure  => running,
+    enable  => true,
+    require => Package['app-laptop/laptop-mode-tools'],
+  }
+  
 }
