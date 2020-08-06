@@ -90,5 +90,25 @@ class desktop::gentoo (
     mode    => '0755',
     content => template('desktop/Gentoo/hook-user.sh.erb'),
   }
+
+  file { '/etc/conf.d/xdm' :
+    owner  => root,
+    group  => root,
+    mode   => '0644',
+    source => 'puppet:///modules/desktop/Gentoo/xdm',
+  }
+
+  package { 'x11-misc/lightdm' :
+    ensure => installed,
+  }
+
+  service { 'xdm' :
+    ensure  => running,
+    enable  => true,
+    require => [
+      Package['x11-misc/lightdm'],
+      File['/etc/conf.d/xdm'],
+    ],
+  }
   
 }
