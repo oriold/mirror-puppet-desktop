@@ -36,7 +36,12 @@ class desktop::gentoo (
     match => '^umask',
   }
 
-  package { [ 'sys-power/acpi', 'sys-power/acpid', 'app-laptop/laptop-mode-tools' ] :
+  # Power
+  package { [
+    'sys-power/acpi',
+    'sys-power/acpid',
+    'sys-power/suspend',
+    'app-laptop/laptop-mode-tools' ] :
     ensure => installed,
   }
 
