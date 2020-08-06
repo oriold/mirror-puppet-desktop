@@ -110,5 +110,26 @@ class desktop::gentoo (
       File['/etc/conf.d/xdm'],
     ],
   }
-  
+
+  file { "/var/lib/AccountsService/icons/${local_user}.png" :
+    owner   => root,
+    group   => root,
+    mode    => '0644',
+    source  => 'puppet:///modules/desktop/Gentoo/avatar.png',
+  }
+  ->
+  file { "/var/lib/AccountsService/users/${local_user}" :
+    owner   => root,
+    group   => root,
+    mode    => '0600',
+    content => template('desktop/Gentoo/AccountsService.user.erb'),
+  }
+  ->
+  file { '/etc/lightdm/lightdm-gtk-greeter.conf' :
+    owner   => root,
+    group   => root,
+    mode    => '0644',
+    content => template('desktop/Gentoo/lightdm-gtk-greeter.conf.erb'),
+  }
+
 }
