@@ -40,7 +40,6 @@ class desktop::gentoo (
   package { [
     'sys-power/acpi',
     'sys-power/acpid',
-    'sys-power/suspend',
     'app-laptop/laptop-mode-tools' ] :
     ensure => installed,
   }
@@ -55,6 +54,41 @@ class desktop::gentoo (
     ensure  => running,
     enable  => true,
     require => Package['app-laptop/laptop-mode-tools'],
+  }
+
+  file { '/usr/local/bin/zzz' :
+    owner  => root,
+    group  => root,
+    mode   => '0755',
+    source => 'puppet:///modules/desktop/Gentoo/zzz',
+  }
+
+  file { '/usr/local/bin/ZZZ' :
+    owner  => root,
+    group  => root,
+    mode   => '0755',
+    source => 'puppet:///modules/desktop/Gentoo/ZZZ',
+  }
+
+  file { '/lib64/elogind/system-sleep/hook-sample' :
+    owner  => root,
+    group  => root,
+    mode   => '0644',
+    source => 'puppet:///modules/desktop/Gentoo/hook-sample',
+  }
+
+  file { '/lib64/elogind/system-sleep/hook.sh' :
+    owner  => root,
+    group  => root,
+    mode   => '0755',
+    source => 'puppet:///modules/desktop/Gentoo/hook.sh',
+  }
+
+  file { '/lib64/elogind/system-sleep/hook-user.sh' :
+    owner   => root,
+    group   => root,
+    mode    => '0755',
+    content => template('base/Gentoo/hook-user.sh.erb'),
   }
   
 }

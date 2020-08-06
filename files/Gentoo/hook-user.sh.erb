@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+case "${1}":
+     pre)
+	 if [ -e /home/<%= @local_user %>/bin/suspend.sh ]
+	 then
+	     /home/<%= @local_user %>/bin/suspend.sh
+	 fi
+	 ;;
+     post)
+	 if [ -e /home/<%= @local_user %>/bin/resume.sh ]
+	 then
+	     /home/<%= @local_user %>/bin/resume.sh
+	 fi
+	 ;;
+esac

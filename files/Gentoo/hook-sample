@@ -1,0 +1,9 @@
+#!/bin/bash
+case $1/$2 in
+  pre/*)
+    # Put here any commands you want to be run when suspending or hibernating.
+    ;;
+  post/*)
+    # Put here any commands you want to be run when resuming from suspension or thawing from hibernation.
+    ;;
+esac
