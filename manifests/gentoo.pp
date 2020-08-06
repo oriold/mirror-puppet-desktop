@@ -88,7 +88,7 @@ class desktop::gentoo (
     owner   => root,
     group   => root,
     mode    => '0755',
-    content => template('base/Gentoo/hook-user.sh.erb'),
+    content => template('desktop/Gentoo/hook-user.sh.erb'),
   }
   
 }
