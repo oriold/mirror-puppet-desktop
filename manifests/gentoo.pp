@@ -132,4 +132,121 @@ class desktop::gentoo (
     content => template('desktop/Gentoo/lightdm-gtk-greeter.conf.erb'),
   }
 
+  # Bonding
+  #file { '/etc/modules-load.d/bonding.conf' :
+  #  owner  => root,
+  #  group  => root,
+  #  mode   => '0644',
+  #  source => 'puppet:///modules/desktop/Gentoo/bonding.conf',
+  #}
+
+  file { '/etc/modprobe.d/bonding.conf' :
+    owner   => root,
+    group   => root,
+    mode    => '0644',
+    content => template('desktop/Gentoo/bonding.modprobe.conf.erb'),
+  }
+
+  #file { '/etc/wpa_supplicant/wpa_supplicant-interface0.conf' :
+  #  owner  => root,
+  #  group  => root,
+  #  mode   => '0644',
+  #  source => 'puppet:///modules/desktop/Archlinux/wpa_supplicant-interface0.conf',
+  #}
+
+  # Unbound
+  package { 'net-dns/unbound' :
+    ensure => installed,
+  }
+
+  file { '/etc/unbound' :
+    ensure  => directory,
+    owner   => unbound,
+    group   => root,
+    mode    => '0755',
+    require => Package['net-dns/unbound'],
+  }
+  ->
+  file { '/etc/unbound/root.hints' :
+    owner  => root,
+    group  => root,
+    mode   => '0644',
+    source => 'puppet:///modules/desktop/Gentoo/root.hints',
+  }
+  ->
+  file { '/etc/unbound/unbound.conf' :
+    owner  => root,
+    group  => root,
+    mode   => '0644',
+    source => 'puppet:///modules/desktop/Gentoo/unbound.conf',
+  }
+
+  service { 'unbound' :
+    ensure  => running,
+    enable  => true,
+    require => File['/etc/unbound/unbound.conf'],
+  }
+
+  # Cups
+  service { 'cupsd' :
+    ensure  => running,
+    enable  => true,
+    require => Package['net-print/cups'],
+  }
+
+  file { '/usr/local/bin/lpr' :
+    ensure  => link,
+    target  => '/usr/bin/lpr',
+    require => Package['net-print/cups'],
+  }
+
+  # Docker
+  package { [ 'app-emulation/docker',
+              'app-emulation/docker-compose',
+              'app-emulation/docker-machine' ] :
+    ensure => installed,
+  }
+
+  package { [ 'kubectl', 'kubectx', 'minikube' ] :
+    ensure => installed,
+  }
+  
+  service { 'docker' :
+    ensure  => running,
+    enable  => true,
+    require => Package['app-emulation/docker'],
+  }
+
+    # NFS home sharing
+  #if ( $nfs_share_home ) {
+    
+    #package { 'nfs-utils' :
+    #  ensure => installed,
+    #}
+
+    #service { 'nfs-server' :
+    #  ensure  => running,
+    #  enable  => true,
+    #  require => Package['nfs-utils'],
+    #}
+
+    #file { '/etc/nfs.conf' :
+    #  owner   => root,
+    #  group   => root,
+    #  mode    => '0644',
+    #  source  => 'puppet:///modules/desktop/Archlinux/nfs.conf',
+    #  require => Package['nfs-utils'],
+    #  notify  => Service['nfs-server'],
+    #}
+    
+    #file { "/etc/exports.d/${local_user}.exports" :
+    #  owner   => root,
+    #  group   => root,
+    #  mode    => '0644',
+    #  content => template('desktop/Archlinux/local_user.exports.erb'),
+    #  require => Package['nfs-utils'],
+    #  notify  => Service['nfs-server'],
+    #}
+
+  #}
 }
