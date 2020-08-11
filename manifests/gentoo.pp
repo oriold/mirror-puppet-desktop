@@ -36,6 +36,13 @@ class desktop::gentoo (
     match => '^umask',
   }
 
+  file { '/usr/share/dbus-1/services/org.freedesktop.Notifications.service' :
+    owner  => root,
+    group  => root,
+    mode   => '0755',
+    source => 'puppet:///modules/desktop/Gentoo/org.freedesktop.Notifications.service',
+  }
+
   # Power
   package { [
     'sys-power/acpi',
