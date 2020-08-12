@@ -140,26 +140,12 @@ class desktop::gentoo (
   }
 
   # Bonding
-  #file { '/etc/modules-load.d/bonding.conf' :
-  #  owner  => root,
-  #  group  => root,
-  #  mode   => '0644',
-  #  source => 'puppet:///modules/desktop/Gentoo/bonding.conf',
-  #}
-
-  file { '/etc/modprobe.d/bonding.conf' :
-    owner   => root,
-    group   => root,
-    mode    => '0644',
-    content => template('desktop/Gentoo/bonding.modprobe.conf.erb'),
+  file { '/etc/wpa_supplicant/wpa_supplicant-interface0.conf' :
+    owner  => root,
+    group  => root,
+    mode   => '0644',
+    source => 'puppet:///modules/desktop/Archlinux/wpa_supplicant-interface0.conf',
   }
-
-  #file { '/etc/wpa_supplicant/wpa_supplicant-interface0.conf' :
-  #  owner  => root,
-  #  group  => root,
-  #  mode   => '0644',
-  #  source => 'puppet:///modules/desktop/Archlinux/wpa_supplicant-interface0.conf',
-  #}
 
   # Unbound
   package { 'net-dns/unbound' :
@@ -214,7 +200,7 @@ class desktop::gentoo (
     ensure => installed,
   }
 
-  package { [ 'kubectl', 'kubectx', 'minikube' ] :
+  package { 'kubernetes' :
     ensure => installed,
   }
   
