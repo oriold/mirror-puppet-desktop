@@ -1,6 +1,11 @@
 # For Gentoo
 
 class desktop::gentoo (
+  $zfs_pool         = 'zroot',
+  $zfs_keep_hourly  = '8',
+  $zfs_keep_daily   = '7',
+  $zfs_keep_weekly  = '4',
+  $zfs_keep_monthly = '3',
 
 ) inherits desktop {
 
@@ -29,6 +34,42 @@ class desktop::gentoo (
     ensure => installed,
   }
 
+  # ZFS
+  file { '/etc/cron.weekly/zfs-scrub' :
+    owner   => root,
+    group   => root,
+    mode    => '0755',
+    content => template('desktop/Gentoo/zfs-scrub.erb'),
+  }
+
+  file { '/etc/cron.hourly/zfs-auto-snapshot' :
+    owner   => root,
+    group   => root,
+    mode    => '0755',
+    content => template('desktop/Gentoo/zfs-autosnapshot-hourly.erb'),
+  }
+
+  file { '/etc/cron.daily/zfs-auto-snapshot' :
+    owner   => root,
+    group   => root,
+    mode    => '0755',
+    content => template('desktop/Gentoo/zfs-autosnapshot-daily.erb'),
+  }
+
+  file { '/etc/cron.weekly/zfs-auto-snapshot' :
+    owner   => root,
+    group   => root,
+    mode    => '0755',
+    content => template('desktop/Gentoo/zfs-autosnapshot-weekly.erb'),
+  }
+
+  file { '/etc/cron.monthly/zfs-auto-snapshot' :
+    owner   => root,
+    group   => root,
+    mode    => '0755',
+    content => template('desktop/Gentoo/zfs-autosnapshot-monthly.erb'),
+  }
+  
   # Change umask
   file_line { 'change_umask' :
     path  => '/etc/profile',
