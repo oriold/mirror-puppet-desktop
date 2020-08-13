@@ -94,6 +94,13 @@ class desktop (
     mode    => '0644',
     content => template('desktop/dhclient.conf.erb'),
   }
+
+  file { '/etc/dhcpcd.conf' :
+    owner   => root,
+    group   => 0,
+    mode    => '0644',
+    content => template('desktop/dhcpcd.conf.erb'),
+  }
     
   # Screensaver
   file { "/home/${local_user}/.xscreensaver" :
