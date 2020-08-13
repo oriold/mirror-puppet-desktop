@@ -135,27 +135,6 @@ class desktop::openbsd (
     content => template('desktop/OpenBSD/vm.dhcpd.conf.erb'),
   }
 
-  # SMTP
-  service { 'smtpd' :
-    ensure  => running,
-    enable  => true,
-  }
-  
-  file { '/etc/mail/smtpd.conf' :
-    owner   => root,
-    group   => wheel,
-    mode    => '0644',
-    content => template('desktop/OpenBSD/smtpd.conf.erb'),
-    notify  => Service['smtpd'],
-  }
-  ->
-  file { '/etc/mail/secrets-sample' :
-    owner  => root,
-    group  => wheel,
-    mode   => '0644',
-    source => 'puppet:///modules/desktop/OpenBSD/secrets-sample',
-  }
-
   # Unwind
   file { '/usr/local/bin/unwind-block-hosts.pl' :
     owner   => root,
