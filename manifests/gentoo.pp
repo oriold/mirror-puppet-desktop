@@ -252,35 +252,35 @@ class desktop::gentoo (
   }
 
     # NFS home sharing
-  #if ( $nfs_share_home ) {
+  if ( $nfs_share_home ) {
     
-    #package { 'nfs-utils' :
-    #  ensure => installed,
-    #}
+    package { 'net-fs/nfs-utils' :
+      ensure => installed,
+    }
 
-    #service { 'nfs-server' :
-    #  ensure  => running,
-    #  enable  => true,
-    #  require => Package['nfs-utils'],
-    #}
+    service { 'nfs' :
+      ensure  => running,
+      enable  => true,
+      require => Package['net-fs/nfs-utils'],
+    }
 
-    #file { '/etc/nfs.conf' :
-    #  owner   => root,
-    #  group   => root,
-    #  mode    => '0644',
-    #  source  => 'puppet:///modules/desktop/Archlinux/nfs.conf',
-    #  require => Package['nfs-utils'],
-    #  notify  => Service['nfs-server'],
-    #}
+    file { '/etc/conf.d/nfs' :
+      owner   => root,
+      group   => root,
+      mode    => '0644',
+      source  => 'puppet:///modules/desktop/Gentoo/nfs',
+      require => Package['net-fs/nfs-utils'],
+      notify  => Service['nfs'],
+    }
     
-    #file { "/etc/exports.d/${local_user}.exports" :
-    #  owner   => root,
-    #  group   => root,
-    #  mode    => '0644',
-    #  content => template('desktop/Archlinux/local_user.exports.erb'),
-    #  require => Package['nfs-utils'],
-    #  notify  => Service['nfs-server'],
-    #}
+    file { "/etc/exports.d/${local_user}.exports" :
+      owner   => root,
+      group   => root,
+      mode    => '0644',
+      content => template('desktop/Gentoo/local_user.exports.erb'),
+      require => Package['net-fs/nfs-utils'],
+      notify  => Service['nfs'],
+    }
 
-  #}
+  }
 }
