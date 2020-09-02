@@ -88,6 +88,8 @@ class desktop::gentoo (
   package { [
     'sys-power/acpi',
     'sys-power/acpid',
+    'sys-power/dptfxtract',
+    'sys-power/thermald',
     'app-laptop/laptop-mode-tools' ] :
     ensure => installed,
   }
@@ -96,6 +98,27 @@ class desktop::gentoo (
     ensure  => running,
     enable  => true,
     require => Package['sys-power/acpid'],
+  }
+
+  file { '/etc/thermald/thermal-conf.xml.auto' :
+    owner => root,
+    group => root,
+    mode  => '0644'
+  }
+
+  exec { 'create_thermald_conf' :
+    command  => '/usr/bin/dptfxtract',
+    creates  => '/etc/thermald/thermal-conf.xml.auto',
+    requires => Package['sys-power/dptfxtract'],
+  }
+
+  service { 'thermald' :
+    ensure  => running,
+    enable  => true,
+    require => [
+      Package['sys-power/thermald'],
+      File['/etc/thermald/thermal-conf.xml.auto'],
+      ],
   }
 
   service { 'laptop_mode' :
