@@ -264,7 +264,7 @@ class desktop::gentoo (
     ensure => installed,
   }
 
-  package { 'kubernetes' :
+  package { 'sys-cluster/kubectl' :
     ensure => installed,
   }
   
