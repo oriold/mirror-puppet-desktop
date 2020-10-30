@@ -107,9 +107,9 @@ class desktop::gentoo (
   }
 
   exec { 'create_thermald_conf' :
-    command  => '/usr/bin/dptfxtract',
-    creates  => '/etc/thermald/thermal-conf.xml.auto',
-    requires => Package['sys-power/dptfxtract'],
+    command => '/usr/bin/dptfxtract',
+    creates => '/etc/thermald/thermal-conf.xml.auto',
+    require => Package['sys-power/dptfxtract'],
   }
 
   service { 'thermald' :
