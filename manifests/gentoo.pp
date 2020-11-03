@@ -84,6 +84,13 @@ class desktop::gentoo (
     source => 'puppet:///modules/desktop/Gentoo/org.freedesktop.Notifications.service',
   }
 
+  file { '/etc/security/limits.conf' :
+    owner  => root,
+    group  => root,
+    mode   => '0644',
+    source => 'puppet:///modules/desktop/Gentoo/limits.conf',
+  }
+
   # Power
   package { [
     'sys-power/acpi',
