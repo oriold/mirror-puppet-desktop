@@ -128,10 +128,12 @@ class desktop::gentoo (
       ],
   }
 
-  service { 'laptop_mode' :
-    ensure  => running,
-    enable  => true,
-    require => Package['app-laptop/laptop-mode-tools'],
+  if ( $laptop_mode ) {
+    service { 'laptop_mode' :
+      ensure  => running,
+      enable  => true,
+      require => Package['app-laptop/laptop-mode-tools'],
+    }
   }
 
   file { '/usr/local/bin/zzz' :
@@ -274,11 +276,13 @@ class desktop::gentoo (
   package { 'sys-cluster/kubectl' :
     ensure => installed,
   }
-  
-  service { 'docker' :
-    ensure  => running,
-    enable  => true,
-    require => Package['app-emulation/docker'],
+
+  if ( $docker_enable ) {
+    service { 'docker' :
+      ensure  => running,
+      enable  => true,
+      require => Package['app-emulation/docker'],
+    }
   }
 
     # NFS home sharing
