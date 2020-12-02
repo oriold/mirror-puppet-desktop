@@ -91,6 +91,25 @@ class desktop::gentoo (
     source => 'puppet:///modules/desktop/Gentoo/limits.conf',
   }
 
+  # AutoFS
+  package { 'net-fs/autofs' :
+    ensure => installed,
+  }
+
+  file { '/etc/autofs/auto.master' :
+    owner   => root,
+    group   => root,
+    mode    => '0644',
+    source  => 'puppet:///modules/desktop/Gentoo/auto.master',
+    require => Package['net-fs/autofs'],
+  }
+
+  service { 'autofs' :
+    ensure  => running,
+    enable  => true,
+    require => File['/etc/autofs/auto.master'],
+  }
+  
   # Power
   package { [
     'sys-power/acpi',
