@@ -190,23 +190,23 @@ class desktop::gentoo (
     content => template('desktop/Gentoo/hook-user.sh.erb'),
   }
 
-  file { '/etc/conf.d/xdm' :
+  file { '/etc/conf.d/displaymanager' :
     owner  => root,
     group  => root,
     mode   => '0644',
-    source => 'puppet:///modules/desktop/Gentoo/xdm',
+    source => 'puppet:///modules/desktop/Gentoo/displaymanager',
   }
 
-  package { 'x11-misc/lightdm' :
+  package { [ 'gui-libs/display-manager-init', 'x11-misc/lightdm' ] :
     ensure => installed,
   }
 
-  service { 'xdm' :
+  service { 'display-manager' :
     ensure  => running,
     enable  => true,
     require => [
       Package['x11-misc/lightdm'],
-      File['/etc/conf.d/xdm'],
+      File['/etc/conf.d/display-manager'],
     ],
   }
 
