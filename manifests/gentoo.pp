@@ -197,18 +197,18 @@ class desktop::gentoo (
     source => 'puppet:///modules/desktop/Gentoo/displaymanager',
   }
 
-  package { [ 'gui-libs/display-manager-init', 'x11-misc/lightdm' ] :
-    ensure => installed,
-  }
+#  package { [ 'gui-libs/display-manager-init', 'x11-misc/lightdm' ] :
+#    ensure => installed,
+#  }
 
-  service { 'display-manager' :
-    ensure  => running,
-    enable  => true,
-    require => [
-      Package['x11-misc/lightdm'],
-      File['/etc/conf.d/display-manager'],
-    ],
-  }
+#  service { 'display-manager' :
+#    ensure  => running,
+#    enable  => true,
+#    require => [
+#      Package['x11-misc/lightdm'],
+#      File['/etc/conf.d/display-manager'],
+#    ],
+#  }
 
   file { "/var/lib/AccountsService/icons/${local_user}.png" :
     owner   => root,
