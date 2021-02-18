@@ -21,6 +21,7 @@ class desktop (
   $pkg_security          = undef,
   $pkg_tools             = undef,
   $screensaver_directory = '/Repos/imagen/fondos',
+  $screensaver_mode      = 'random',
   $screensaver_text      = '/usr/bin/fortune',
   $trim_enable           = undef,
   $vm_network_c          = '192.168.20.',
