@@ -190,7 +190,7 @@ class desktop::gentoo (
     content => template('desktop/Gentoo/hook-user.sh.erb'),
   }
 
-  file { '/etc/conf.d/displaymanager' :
+  file { '/etc/conf.d/display-manager' :
     owner  => root,
     group  => root,
     mode   => '0644',
