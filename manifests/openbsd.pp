@@ -3,6 +3,8 @@
 
 class desktop::openbsd (
 
+  $videoconference = undef,
+
 ) inherits desktop {
 
   # Games
@@ -29,7 +31,25 @@ class desktop::openbsd (
   package { $pkg_security :
     ensure => installed,
   }
-  
+
+  # Videoconference
+  if ( $videoconference ) {
+    file_line { 'audio_record' :
+      path => '/etc/sysctl.conf',
+      line => 'kern.audio.record=1',
+    }
+
+    file_line { 'video_record' :
+      path => '/etc/sysctl.conf',
+      line => 'kern.video.record=1',
+    }
+
+    file_line { 'mixerctl_record' :
+      path  => '/etc/mixerctl.conf',
+      line  => 'record.enable=on',
+      match => '^record.enable',
+    }
+  }
 
   file { '/etc/X11/xenodm/Xsetup_0' :
     owner  => root,
