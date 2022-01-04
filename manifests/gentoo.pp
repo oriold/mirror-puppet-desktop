@@ -286,8 +286,9 @@ class desktop::gentoo (
   }
 
   # Docker
-  package { [ 'app-emulation/docker',
-              'app-emulation/docker-compose',
+  package { [ 'app-containers/docker',
+              'app-containers/docker-cli',
+              'app-containers/docker-compose',
               'app-emulation/docker-machine' ] :
     ensure => installed,
   }
@@ -300,7 +301,7 @@ class desktop::gentoo (
     service { 'docker' :
       ensure  => running,
       enable  => true,
-      require => Package['app-emulation/docker'],
+      require => Package['app-containers/docker'],
     }
   }
 

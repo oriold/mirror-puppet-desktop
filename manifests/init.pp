@@ -67,27 +67,27 @@ class desktop (
     ensure  => directory,
     owner   => $local_user,
     group   => $local_user,
-    mode    => '0750',
+    mode    => '0700',
   }
   ->
   file { "/home/${local_user}/.config/dunst" :
     ensure  => directory,
     owner   => $local_user,
     group   => $local_user,
-    mode    => '0750',
+    mode    => '0700',
   }
   ->
   file { "/home/${local_user}/.config/dunst/dunstrc" :
     owner   => $local_user,
     group   => $local_user,
-    mode    => '0750',
+    mode    => '0700',
     content => template('desktop/dunstrc.erb'),
   }
   ->
   file { "/home/${local_user}/.config/user-dirs.dirs" :
     owner  => $local_user,
     group  => $local_user,
-    mode   => '0640',
+    mode   => '0600',
     source => 'puppet:///modules/desktop/user-dirs.dirs',
   }
 
@@ -111,6 +111,19 @@ class desktop (
     group   => $local_user,
     mode    => '0640',
     content => template('desktop/xscreensaver.erb'),
+  }
+
+  file { "/home/${local_user}/.pip":
+    ensure => directory,
+    owner  => $local_user,
+    group  => $local_user,
+    mode   => '0750',
+  }
+  -> file { "/home/${local_user}/.pip/pip.conf":
+    owner  => $local_user,
+    group  => $local_user,
+    mode   => '0640',
+    source => 'puppet:///modules/desktop/pip.conf',
   }
   
 }
