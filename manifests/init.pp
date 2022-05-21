@@ -104,7 +104,14 @@ class desktop (
     mode    => '0644',
     content => template('desktop/dhcpcd.conf.erb'),
   }
-    
+
+  file { '/usr/local/bin/passmenu-otp' :
+    owner  => root,
+    group  => 0,
+    mode   => '0755',
+    source => 'puppet:///modules/desktop/passmenu-otp',
+  }
+  
   # Screensaver
   file { "/home/${local_user}/.xscreensaver" :
     owner   => $local_user,
