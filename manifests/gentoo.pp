@@ -1,11 +1,11 @@
 # For Gentoo
 
 class desktop::gentoo (
-  $zfs_pool         = 'zroot',
-  $zfs_keep_hourly  = '8',
-  $zfs_keep_daily   = '7',
-  $zfs_keep_weekly  = '4',
-  $zfs_keep_monthly = '3',
+  $accept_license  = undef,
+  $accept_keywords = undef,
+  $package_env     = undef,
+  $package_license = undef,
+  $package_use     = undef,
 
 ) inherits desktop {
 
@@ -34,47 +34,38 @@ class desktop::gentoo (
     ensure => installed,
   }
 
-  # ZFS
-  file { '/etc/cron.weekly/zfs-scrub' :
+  # Package configuration
+
+  file { '/etc/portage/package.accept_keywords/puppet-managed' :
     owner   => root,
     group   => root,
-    mode    => '0755',
-    content => template('desktop/Gentoo/zfs-scrub.erb'),
+    mode    => '0644',
+    content => template('desktop/Gentoo/portage.accept_keywords.erb'),
+    require => File['/etc/portage/package.accept_keywords']
   }
 
-  file { '/etc/cron.hourly/zfs-auto-snapshot' :
+  file { '/etc/portage/package.env/puppet-managed' :
     owner   => root,
     group   => root,
-    mode    => '0755',
-    content => template('desktop/Gentoo/zfs-autosnapshot-hourly.erb'),
+    mode    => '0644',
+    content => template('base/Gentoo/portage.env.erb'),
+    require => File['/etc/portage/package.env'],
   }
 
-  file { '/etc/cron.daily/zfs-auto-snapshot' :
+  file { '/etc/portage/package.use/puppet-managed' :
     owner   => root,
     group   => root,
-    mode    => '0755',
-    content => template('desktop/Gentoo/zfs-autosnapshot-daily.erb'),
+    mode    => '0644',
+    content => template('desktop/Gentoo/portage.use.erb'),
+    require => File['/etc/portage/package.use']
   }
 
-  file { '/etc/cron.weekly/zfs-auto-snapshot' :
+  file { '/etc/portage/package.license/puppet-managed' :
     owner   => root,
     group   => root,
-    mode    => '0755',
-    content => template('desktop/Gentoo/zfs-autosnapshot-weekly.erb'),
-  }
-
-  file { '/etc/cron.monthly/zfs-auto-snapshot' :
-    owner   => root,
-    group   => root,
-    mode    => '0755',
-    content => template('desktop/Gentoo/zfs-autosnapshot-monthly.erb'),
-  }
-  
-  # Change umask
-  file_line { 'change_umask' :
-    path  => '/etc/profile',
-    line  => 'umask 027',
-    match => '^umask',
+    mode    => '0644',
+    content => template('desktop/Gentoo/portage.license.erb'),
+    require => File['/etc/portage/package.license'],
   }
 
   file { '/usr/share/dbus-1/services/org.freedesktop.Notifications.service' :
