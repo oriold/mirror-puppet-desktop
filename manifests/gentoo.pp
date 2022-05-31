@@ -1,7 +1,6 @@
 # For Gentoo
 
 class desktop::gentoo (
-  $accept_license  = undef,
   $accept_keywords = undef,
   $package_env     = undef,
   $package_license = undef,
