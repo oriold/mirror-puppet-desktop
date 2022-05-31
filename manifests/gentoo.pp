@@ -48,7 +48,7 @@ class desktop::gentoo (
     owner   => root,
     group   => root,
     mode    => '0644',
-    content => template('base/Gentoo/portage.env.erb'),
+    content => template('desktop/Gentoo/portage.env.erb'),
     require => File['/etc/portage/package.env'],
   }
 
