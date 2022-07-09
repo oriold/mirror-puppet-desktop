@@ -105,11 +105,25 @@ class desktop (
     content => template('desktop/dhcpcd.conf.erb'),
   }
 
+  file { '/usr/local/bin/sway-run' :
+    owner  => root,
+    group  => root,
+    mode   => '0755',
+    source => 'puppet:///modules/files/sway-run',
+  }
+
   file { '/usr/local/bin/passmenu-otp' :
     owner  => root,
     group  => 0,
     mode   => '0755',
     source => 'puppet:///modules/desktop/passmenu-otp',
+  }
+
+  file { '/usr/local/bin/passmenuw-otp' :
+    owner  => root,
+    group  => 0,
+    mode   => '0755',
+    source => 'puppet:///modules/desktop/passmenuw-otp',
   }
   
   # Screensaver

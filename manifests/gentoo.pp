@@ -2,6 +2,7 @@
 
 class desktop::gentoo (
   $accept_keywords = undef,
+  $display_manager = 'lightdm',
   $package_env     = undef,
   $package_license = undef,
   $package_use     = undef,
@@ -181,12 +182,19 @@ class desktop::gentoo (
   }
 
   file { '/etc/conf.d/display-manager' :
+    owner   => root,
+    group   => root,
+    mode    => '0644',
+    content => template('desktop/Gentoo/displaymanager.erb'),
+  }
+
+  file { '/etc/greetd/config.toml' :
     owner  => root,
     group  => root,
     mode   => '0644',
-    source => 'puppet:///modules/desktop/Gentoo/displaymanager',
+    source => 'puppet:///modules/desktop/Gentoo/greetd.config.toml',
   }
-
+  
   package { [ 'gui-libs/display-manager-init', 'x11-misc/lightdm' ] :
     ensure => installed,
   }
@@ -199,7 +207,7 @@ class desktop::gentoo (
       File['/etc/conf.d/display-manager'],
     ],
   }
-   
+
   file { "/var/lib/AccountsService/icons/${local_user}.png" :
     owner   => root,
     group   => root,
