@@ -11,27 +11,32 @@ class desktop::gentoo (
 
   # Games
   package { [ $pkg_games, $pkg_roguelike ] :
-    ensure => installed,
+    ensure  => installed,
+    require => File['/etc/portage/package.license/puppet-managed'],
   }
 
   # Browsers
   package { $pkg_browsers :
     ensure => installed,
+    require => File['/etc/portage/package.license/puppet-managed'],
   }
 
   # Tools
   package { $pkg_tools :
     ensure => installed,
+    require => File['/etc/portage/package.license/puppet-managed'],
   }
 
   # Desktop
   package { $pkg_desktop :
     ensure => installed,
+    require => File['/etc/portage/package.license/puppet-managed'],
   }
 
   # Security
   package { $pkg_security :
     ensure => installed,
+    require => File['/etc/portage/package.license/puppet-managed'],
   }
 
   # Package configuration
@@ -43,24 +48,21 @@ class desktop::gentoo (
     content => template('desktop/Gentoo/portage.accept_keywords.erb'),
     require => File['/etc/portage/package.accept_keywords']
   }
-
-  file { '/etc/portage/package.env/puppet-managed' :
+  -> file { '/etc/portage/package.env/puppet-managed' :
     owner   => root,
     group   => root,
     mode    => '0644',
     content => template('desktop/Gentoo/portage.env.erb'),
     require => File['/etc/portage/package.env'],
   }
-
-  file { '/etc/portage/package.use/puppet-managed' :
+  -> file { '/etc/portage/package.use/puppet-managed' :
     owner   => root,
     group   => root,
     mode    => '0644',
     content => template('desktop/Gentoo/portage.use.erb'),
     require => File['/etc/portage/package.use']
   }
-
-  file { '/etc/portage/package.license/puppet-managed' :
+  -> file { '/etc/portage/package.license/puppet-managed' :
     owner   => root,
     group   => root,
     mode    => '0644',
