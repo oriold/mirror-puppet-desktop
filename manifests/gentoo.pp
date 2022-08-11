@@ -6,6 +6,7 @@ class desktop::gentoo (
   $package_env     = undef,
   $package_license = undef,
   $package_use     = undef,
+  $thermald        = false, 
 
 ) inherits desktop {
 
@@ -119,25 +120,27 @@ class desktop::gentoo (
     require => Package['sys-power/acpid'],
   }
 
-  file { '/etc/thermald/thermal-conf.xml.auto' :
-    owner => root,
-    group => root,
-    mode  => '0644'
-  }
+  if ( $thermald ) {
+    file { '/etc/thermald/thermal-conf.xml.auto' :
+      owner => root,
+      group => root,
+      mode  => '0644'
+    }
 
-  exec { 'create_thermald_conf' :
-    command => '/usr/bin/dptfxtract',
-    creates => '/etc/thermald/thermal-conf.xml.auto',
-    require => Package['sys-power/dptfxtract'],
-  }
+    exec { 'create_thermald_conf' :
+      command => '/usr/bin/dptfxtract',
+      creates => '/etc/thermald/thermal-conf.xml.auto',
+      require => Package['sys-power/dptfxtract'],
+    }
 
-  service { 'thermald' :
-    ensure  => running,
-    enable  => true,
-    require => [
-      Package['sys-power/thermald'],
-      File['/etc/thermald/thermal-conf.xml.auto'],
+    service { 'thermald' :
+      ensure  => running,
+      enable  => true,
+      require => [
+        Package['sys-power/thermald'],
+        File['/etc/thermald/thermal-conf.xml.auto'],
       ],
+    }
   }
 
   if ( $laptop_mode ) {
