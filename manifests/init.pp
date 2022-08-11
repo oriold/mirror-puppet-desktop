@@ -109,7 +109,7 @@ class desktop (
     owner  => root,
     group  => root,
     mode   => '0755',
-    source => 'puppet:///modules/files/sway-run',
+    source => 'puppet:///modules/desktop/sway-run',
   }
 
   file { '/usr/local/bin/passmenu-otp' :
@@ -125,6 +125,20 @@ class desktop (
     mode   => '0755',
     source => 'puppet:///modules/desktop/passmenuw-otp',
   }
+
+  file { '/etc/modprobe.d/keychron.conf' :
+    owner  => root,
+    group  => 0,
+    mode   => '0644',
+    source => 'puppet:///modules/desktop/keychron.conf',
+  }
+
+  file { '/etc/modprobe.d/zfs.conf' :
+    owner  => root,
+    group  => 0,
+    mode   => '0644',
+    source => 'puppet:///modules/desktop/zfs.conf',
+  }  
   
   # Screensaver
   file { "/home/${local_user}/.xscreensaver" :
