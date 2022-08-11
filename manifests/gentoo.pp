@@ -2,7 +2,7 @@
 
 class desktop::gentoo (
   $accept_keywords = undef,
-  $display_manager = 'lightdm',
+  $displaymanager  = 'lightdm',
   $package_env     = undef,
   $package_license = undef,
   $package_use     = undef,
