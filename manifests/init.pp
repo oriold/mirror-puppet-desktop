@@ -8,6 +8,7 @@ class desktop (
   $dhcp_nameservers      = undef,
   $dhcp_domain_search    = undef,
   $docker_enable         = undef,
+  $docker_storage        = 'vfs',
   $hidpi_hacks           = undef,
   $icon_theme            = undef,
   $laptop_mode           = undef,

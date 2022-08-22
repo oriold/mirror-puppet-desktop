@@ -300,11 +300,19 @@ class desktop::gentoo (
     ensure => installed,
   }
 
+  file { '/etc/docker/daemon.json' :
+    owner => root,
+    group => root,
+    mode  => '0640',
+    require => Package['app-containers/docker'],
+    content => template('desktop/docker.json.erb'),
+  }
+
   if ( $docker_enable ) {
     service { 'docker' :
       ensure  => running,
       enable  => true,
-      require => Package['app-containers/docker'],
+      require => File['/etc/docker/daemon.json'],
     }
   }
 
