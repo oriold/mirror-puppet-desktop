@@ -108,7 +108,7 @@ class desktop (
 
   file { '/usr/local/bin/sway-run' :
     owner  => root,
-    group  => root,
+    group  => 0,
     mode   => '0755',
     source => 'puppet:///modules/desktop/sway-run',
   }
