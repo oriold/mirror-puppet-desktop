@@ -261,19 +261,6 @@ class desktop::gentoo (
     mode   => '0644',
     source => 'puppet:///modules/desktop/Gentoo/root.hints',
   }
-  ->
-  file { '/etc/unbound/unbound.conf' :
-    owner  => root,
-    group  => root,
-    mode   => '0644',
-    source => 'puppet:///modules/desktop/Gentoo/unbound.conf',
-  }
-
-  service { 'unbound' :
-    ensure  => running,
-    enable  => true,
-    require => File['/etc/unbound/unbound.conf'],
-  }
 
   # Cups
   service { 'cupsd' :

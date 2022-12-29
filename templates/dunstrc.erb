@@ -144,14 +144,14 @@ startup_notification = false
 dmenu = dmenu -p dunst:
 
 # Browser for opening urls in context menu.
-browser = firefox -new-tab
+#browser = firefox -new-tab
 
 # Align icons left/right/off
-icon_position = off
+icon_position = left
 max_icon_size = 80
 
 # Paths to default icons.
-icon_path = /usr/local/share/icons/<%= @icon_theme %>/16x16/mimetypes/:/usr/local/share/icons/<%= @icon_theme %>/48x48/status/:/usr/local/share/icons/<%= @icon_theme %>/16x16/devices/:/usr/local/share/icons/<%= @icon_theme %>/48x48/notifications/:/usr/local/share/icons/<%= @icon_theme %>/48x48/emblems/
+icon_path = <%= @usr_dir %>/share/icons/<%= @icon_theme %>/16x16/mimetypes/:<%= @usr_dir %>/share/icons/<%= @icon_theme %>/48x48/status/:<%= @usr_dir %>/share/icons/<%= @icon_theme %>/16x16/devices/:<%= @usr_dir %>/share/icons/<%= @icon_theme %>/48x48/notifications/:<%= @usr_dir %>/share/icons/<%= @icon_theme %>/48x48/emblems/
 
 frame_width = 3
 frame_color = "#8EC07C"
@@ -222,6 +222,11 @@ timeout = 12
     frame_color = "#ff6600"
     foreground = "#3399ff"
 
+[brave]
+    desktop_entry = brave-browser
+    frame_color = "#ff6600"
+    foreground = "#3399ff"
+
 [emacs]
     appname = "Emacs"
     frame_color = "#ffffcc"
@@ -231,5 +236,10 @@ timeout = 12
     desktop_entry = Slack
     frame_color = "#cc33ff"
     foreground = "#ff3385"
+
+[thunderbird]
+    desktop_entry = Thunderbird
+    frame_color = "#b3ffff"
+    foreground = "#ccffff"
 
 # vim: ft=cfg

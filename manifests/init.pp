@@ -25,6 +25,7 @@ class desktop (
   $screensaver_mode      = 'random',
   $screensaver_text      = '/usr/bin/fortune',
   $trim_enable           = undef,
+  $usr_dir               = '/usr',
   $vm_network_c          = '192.168.20.',
   $xhosts                = undef,
 
