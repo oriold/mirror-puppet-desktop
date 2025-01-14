@@ -210,12 +210,6 @@ class desktop::archlinux (
     mode   => '0644',
     source => 'puppet:///modules/desktop/Archlinux/unbound.conf',
   }
-
-  service { 'unbound' :
-    ensure  => running,
-    enable  => true,
-    require => File['/etc/unbound/unbound.conf'],
-  }
   
   # Cups
   service { 'org.cups.cupsd' :
